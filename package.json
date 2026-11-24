@@ -1,0 +1,37 @@
+{
+  "name": "hackflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Intelligent Hackathon Communication & Asset Generation Toolkit",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate": "node --loader ts-node/esm scripts/generate-assets.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hyper-elements/email-clients": "^0.5.3",
+    "@hyper-elements/react": "^0.5.2",
+    "@react-pdf/renderer": "^4.2.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "clsx": "^2.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "satori": "^0.12.1",
+    "tailwind-merge": "^3.0.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.5"
+  }
+}

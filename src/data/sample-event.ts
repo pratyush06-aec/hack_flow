@@ -1,0 +1,337 @@
+import type { EventConfig } from "@/config/types";
+
+/**
+ * HackVelocity 2026: Benchmark Event Configuration
+ * Realistic dataset for AI, Systems & Web3 Hackathon
+ */
+export const sampleEventConfig: EventConfig = {
+  meta: {
+    name: "HackVelocity 2026",
+    tagline: "Build the Autonomous Future: AI, Distributed Systems & Decentralized Tech",
+    edition: "Spring Edition",
+    websiteUrl: "https://hackvelocity2026.dev",
+    organizerName: "HackVelocity Foundation",
+    organizerEmail: "organizers@hackvelocity.dev",
+    socialLinks: {
+      twitter: "https://x.com/hackvelocity",
+      github: "https://github.com/hackvelocity",
+      linkedin: "https://linkedin.com/company/hackvelocity",
+      discord: "https://discord.gg/hackvelocity",
+    },
+  },
+  dates: {
+    startDate: "2026-04-17T09:00:00Z",
+    endDate: "2026-04-19T18:00:00Z",
+    registrationDeadline: "2026-04-05T23:59:59Z",
+    timezone: "UTC",
+    displayDate: "April 17–19, 2026",
+  },
+  location: {
+    type: "in-person",
+    venueName: "Metropolis Innovation Center",
+    address: "500 Tech Boulevard, Innovation District",
+    city: "San Francisco",
+    country: "USA",
+    mapUrl: "https://maps.google.com/?q=Metropolis+Innovation+Center",
+  },
+  branding: {
+    logoUrl: "https://raw.githubusercontent.com/hyper-elements/hyper-elements/main/packages/react/test/fixtures/logo.svg",
+    colors: {
+      primary: "#2563EB",    // Vibrant Tech Blue
+      secondary: "#0D9488",  // Deep Teal
+      background: "#0F172A", // Dark Slate
+      surface: "#1E293B",    // Elevated Slate Surface
+      text: "#F8FAFC",       // Clean Off-white
+      muted: "#94A3B8",      // Subdued Muted Slate
+      border: "#334155",     // Crisp Card Divider
+    },
+    fonts: {
+      heading: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      body: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      mono: "'JetBrains Mono', 'Fira Code', monospace",
+    },
+  },
+  tracks: [
+    {
+      id: "ai-agents",
+      title: "Autonomous Agents & Tool-Use",
+      description: "Build multi-agent workflows, autonomous system orchestrators, and AI-driven devtools.",
+      bounty: "$7,500 Prize Pool",
+      icon: "robot",
+    },
+    {
+      id: "infra-systems",
+      title: "Resilient Distributed Systems",
+      description: "Next-gen low-latency data pipelines, Edge computing runtimes, and fault-tolerant storage.",
+      bounty: "$6,000 Prize Pool",
+      icon: "server",
+    },
+    {
+      id: "web3-privacy",
+      title: "Decentralized Protocols & Zero-Knowledge",
+      description: "Provable computation, privacy-first identity layers, and decentralized peer-to-peer state networks.",
+      bounty: "$6,500 Prize Pool",
+      icon: "shield",
+    },
+    {
+      id: "open-innovation",
+      title: "Open Hardware & Frontier Tech",
+      description: "Creative integrations combining edge microcontrollers, robotics, and generative user interfaces.",
+      bounty: "$5,000 Prize Pool",
+      icon: "zap",
+    },
+  ],
+  prizes: [
+    {
+      id: "grand-prize",
+      title: "Overall Grand Champion",
+      amount: "$10,000",
+      description: "Awarded to the most technically exceptional and market-ready project across all tracks.",
+      category: "overall",
+    },
+    {
+      id: "first-runner-up",
+      title: "First Runner-Up",
+      amount: "$5,000",
+      description: "Second place overall across all submission categories.",
+      category: "overall",
+    },
+    {
+      id: "best-technical-depth",
+      title: "Deep Engineering Excellence",
+      amount: "$3,000",
+      description: "Awarded for exceptional architectural rigor, test coverage, and systems depth.",
+      category: "special",
+    },
+    {
+      id: "best-ui-ux",
+      title: "Interface Polish & Design Craft",
+      amount: "$2,000",
+      description: "Awarded for outstanding usability, typography, and tactile micro-interactions.",
+      category: "special",
+    },
+  ],
+  schedule: [
+    {
+      id: "s1",
+      day: "Friday, April 17",
+      time: "09:00 AM",
+      title: "Check-in & Badge Pickup",
+      description: "Welcome breakfast, credential collection, and team matchmaking area opens.",
+      category: "ceremony",
+      location: "Main Atrium",
+    },
+    {
+      id: "s2",
+      day: "Friday, April 17",
+      time: "11:00 AM",
+      title: "Opening Keynote & Track Reveal",
+      description: "Welcome address from organizing committee and sponsor technical leads.",
+      category: "ceremony",
+      location: "Grand Auditorium",
+      speaker: "Dr. Sarah Chen, Keynote Speaker",
+    },
+    {
+      id: "s3",
+      day: "Friday, April 17",
+      time: "12:00 PM",
+      title: "Hacking Begins & Lunch",
+      description: "Official timer starts. Networking lunch served in dining hall.",
+      category: "hacking",
+      location: "Hacking Halls A & B",
+    },
+    {
+      id: "s4",
+      day: "Friday, April 17",
+      time: "03:00 PM",
+      title: "Agent Systems Deep Dive Workshop",
+      description: "Live architectural patterns for robust autonomous agent workflows.",
+      category: "workshop",
+      location: "Workshop Lab 1",
+      speaker: "Alex Rivera, Principal Architect",
+    },
+    {
+      id: "s5",
+      day: "Saturday, April 18",
+      time: "10:00 AM",
+      title: "Mentor Office Hours Round 1",
+      description: "1-on-1 architecture feedback with domain specialists.",
+      category: "mentorship",
+      location: "Mentor Lounge",
+    },
+    {
+      id: "s6",
+      day: "Saturday, April 18",
+      time: "08:00 PM",
+      title: "Midnight Snack & Gaming Tournament",
+      description: "Casual break before late-night coding sprint.",
+      category: "meal",
+      location: "Student Commons",
+    },
+    {
+      id: "s7",
+      day: "Sunday, April 19",
+      time: "10:00 AM",
+      title: "Project Submission Freeze",
+      description: "Strict deadline. GitHub repository and video pitch must be uploaded.",
+      category: "hacking",
+      location: "Devpost Portal",
+    },
+    {
+      id: "s8",
+      day: "Sunday, April 19",
+      time: "11:30 AM",
+      title: "Preliminary Judging Expo",
+      description: "Science-fair style team booth demos for judging panels.",
+      category: "judging",
+      location: "Exhibition Hall",
+    },
+    {
+      id: "s9",
+      day: "Sunday, April 19",
+      time: "04:00 PM",
+      title: "Closing Ceremony & Winner Showcase",
+      description: "Finalist presentations, awards distribution, and closing remarks.",
+      category: "ceremony",
+      location: "Grand Auditorium",
+    },
+  ],
+  sponsors: [
+    {
+      id: "hyper-elements",
+      name: "Hyper Elements",
+      tier: "title",
+      logoUrl: "https://hyperelements.dev/logo.svg",
+      websiteUrl: "https://hyperelements.dev",
+      deliverables: ["Keynote slot", "Dedicated track bounty", "Judge seat", "Prime booth space"],
+    },
+    {
+      id: "cloud-scale",
+      name: "CloudScale Systems",
+      tier: "platinum",
+      logoUrl: "https://via.placeholder.com/200x60?text=CloudScale",
+      websiteUrl: "https://cloudscale.example.com",
+      deliverables: ["Workshop slot", "Cloud credits for hackers", "Judge seat"],
+    },
+    {
+      id: "crypto-vault",
+      name: "ZeroVault Labs",
+      tier: "gold",
+      logoUrl: "https://via.placeholder.com/200x60?text=ZeroVault",
+      websiteUrl: "https://zerovault.example.com",
+      deliverables: ["ZK bounty track", "Mentorship team"],
+    },
+    {
+      id: "frontier-ventures",
+      name: "Frontier Capital",
+      tier: "silver",
+      logoUrl: "https://via.placeholder.com/200x60?text=Frontier",
+      websiteUrl: "https://frontier.example.com",
+      deliverables: ["Investor speed-dating access"],
+    },
+  ],
+  stakeholders: {
+    judges: [
+      {
+        id: "j1",
+        name: "Dr. Elena Rostova",
+        title: "VP of AI Systems",
+        company: "Synthetix AI",
+        avatarUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop",
+        bio: "Pioneer in distributed neural inference architectures with 15+ years leading research teams.",
+        expertise: ["Machine Learning", "System Scalability", "Edge AI"],
+        socialHandle: "@elena_ai",
+      },
+      {
+        id: "j2",
+        name: "Marcus Vance",
+        title: "Chief Architect",
+        company: "HyperScale Cloud",
+        avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop",
+        bio: "Author of high-concurrency event-loop protocols; open-source maintainer.",
+        expertise: ["Distributed Protocols", "Rust", "Observability"],
+        socialHandle: "@marcus_v",
+      },
+      {
+        id: "j3",
+        name: "Priya Patel",
+        title: "General Partner",
+        company: "Frontier Ventures",
+        avatarUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop",
+        bio: "Deep tech venture investor focusing on early-stage infrastructure and developer tooling.",
+        expertise: ["Product Strategy", "Go-To-Market", "Venture Scale"],
+        socialHandle: "@priyavc",
+      },
+    ],
+    mentors: [
+      {
+        id: "m1",
+        name: "David Kim",
+        title: "Staff Engineer",
+        company: "Distributed State Labs",
+        avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+        bio: "Specialist in consensus protocols and high-throughput databases.",
+        expertise: ["Raft", "Consensus", "Go", "Kubernetes"],
+        socialHandle: "@dkim_code",
+      },
+      {
+        id: "m2",
+        name: "Sophia Martinez",
+        title: "Lead Design Engineer",
+        company: "Aura Interfaces",
+        avatarUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop",
+        bio: "Obsessed with micro-interactions, accessibility primitives, and tactile feedback.",
+        expertise: ["Design Engineering", "React", "Motion Craft"],
+        socialHandle: "@sophiadesign",
+      },
+    ],
+    organizers: [
+      {
+        id: "o1",
+        name: "Jordan Lee",
+        title: "Lead Organizer & Event Director",
+        company: "HackVelocity Foundation",
+        avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop",
+        bio: "Organized 12+ hackathons across 4 continents empowering over 10,000 developers.",
+        expertise: ["Operations", "Sponsorship", "Logistics"],
+        socialHandle: "@jordanlee",
+      },
+    ],
+    communityPartners: [
+      {
+        id: "cp1",
+        name: "Open Source Collective SF",
+        logoUrl: "https://via.placeholder.com/150x50?text=OSC+SF",
+        websiteUrl: "https://oscsf.example.org",
+      },
+      {
+        id: "cp2",
+        name: "SF Developers Guild",
+        logoUrl: "https://via.placeholder.com/150x50?text=SF+Devs",
+        websiteUrl: "https://sfdevs.example.org",
+      },
+    ],
+  },
+  faqs: [
+    {
+      question: "Who is eligible to participate in HackVelocity 2026?",
+      answer: "HackVelocity is open to all developers, designers, students, and engineers worldwide. Both solo hackers and teams of up to 4 members are welcome.",
+    },
+    {
+      question: "Is there any registration or entry fee?",
+      answer: "No. Participation is 100% free. We provide meals, snacks, high-speed Wi-Fi, hardware access, and mentorship throughout the event.",
+    },
+    {
+      question: "What is the policy regarding intellectual property (IP)?",
+      answer: "You and your team own 100% of the IP and code you produce during the hackathon. We believe in empowering creators without clawbacks.",
+    },
+    {
+      question: "Can I start working on my project before the official kickoff?",
+      answer: "No. All code and submission material must be created during the official 36-hour hacking period. Open-source libraries and APIs may be used freely.",
+    },
+    {
+      question: "What hardware lab resources will be available on-site?",
+      answer: "We offer testing microcontrollers (ESP32, Raspberry Pi 5), VR devkits, and dedicated GPU computing instances sponsored by CloudScale.",
+    },
+  ],
+};
