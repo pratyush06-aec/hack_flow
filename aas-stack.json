@@ -1,0 +1,63 @@
+{
+  "$schema": "https://aaskills.tech/schemas/aas-stack.v2.json",
+  "version": 2,
+  "project": {
+    "name": "hack_flow",
+    "profile": "lean-agentic-workflow",
+    "description": "High-velocity workflow engine with curated agentic skill stack"
+  },
+  "catalog": {
+    "source": "sickn33/agentic-awesome-skills",
+    "version": "18.8.0",
+    "repository": "https://github.com/sickn33/agentic-awesome-skills"
+  },
+  "skills": [
+    {
+      "id": "dietrichgebert/ponytail",
+      "purpose": "Minimal code decision ladder, standard library prioritization, and zero unnecessary abstractions",
+      "status": "active"
+    },
+    {
+      "id": "mattpocock/real-engineering",
+      "purpose": "Deep modules, TDD vertical slices at public seams, and disciplined bug diagnosis",
+      "status": "active"
+    },
+    {
+      "id": "emilkowalski/design-engineering",
+      "purpose": "Sub-300ms UI motion, physical spring physics, tactile micro-interactions, and animation performance",
+      "status": "active"
+    },
+    {
+      "id": "sickn33/aas-core",
+      "purpose": "Local catalog discovery across 3,000+ skills, stack validation, and dry-run plan previews",
+      "status": "active"
+    },
+    {
+      "id": "google-labs-code/stitch-skills",
+      "purpose": "Stitch MCP integration: design-to-code extraction, design system management, prompt enhancement, and autonomous website build loops",
+      "status": "active"
+    },
+    {
+      "id": "ibelick/ui-skills",
+      "purpose": "Design engineering standards: UI deslop, accessibility audits, metadata hygiene, device frames, canvas explorers, and compositor boundary performance",
+      "status": "active"
+    },
+    {
+      "id": "jakubkrehel/make-interfaces-feel-better",
+      "purpose": "Interface polish: concentric border radius, optical alignment, 0.96 press scale, image outlines, icon stroke matching, and minimum hit areas",
+      "status": "active"
+    }
+  ],
+  "targets": [
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini"
+  ],
+  "policy": {
+    "strictValidation": true,
+    "requirePlanPreview": true,
+    "preventDirectCatalogDumping": true
+  }
+}

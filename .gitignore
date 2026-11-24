@@ -1,0 +1,14 @@
+# Dependencies & build
+node_modules/
+dist/
+build/
+*.pyc
+__pycache__/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+.env.local
