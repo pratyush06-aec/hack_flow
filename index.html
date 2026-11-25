@@ -340,6 +340,36 @@
         <span>Participant Handbook</span>
         <span class="badge-pill" style="color: #2DD4BF; background: rgba(45, 212, 191, 0.1);">4 Pages</span>
       </button>
+
+      <div class="category-title" style="margin-top: 10px;">Announcement Graphics (PNG/SVG)</div>
+      <button class="template-btn" data-type="graphic" data-template="selected-team-neuralflow" data-ext="png">
+        <span>Selected Team (PNG)</span>
+        <span class="badge-pill" style="color: #2DD4BF; background: rgba(45, 212, 191, 0.1);">1200x630</span>
+      </button>
+      <button class="template-btn" data-type="graphic" data-template="selected-team-neuralflow" data-ext="svg">
+        <span>Selected Team (SVG)</span>
+        <span class="badge-pill" style="color: #60A5FA; background: rgba(59, 130, 246, 0.1);">Vector</span>
+      </button>
+      <button class="template-btn" data-type="graphic" data-template="selected-teams-roster" data-ext="png">
+        <span>Teams Roster (Wave 1)</span>
+        <span class="badge-pill" style="color: #38BDF8; background: rgba(56, 189, 248, 0.1);">Roster</span>
+      </button>
+      <button class="template-btn" data-type="graphic" data-template="judge-dr-aris-thorne" data-ext="png">
+        <span>Judge Card (Dr. Thorne)</span>
+        <span class="badge-pill" style="color: #A855F7; background: rgba(168, 85, 247, 0.1);">Judge</span>
+      </button>
+      <button class="template-btn" data-type="graphic" data-template="mentor-marcus-vance" data-ext="png">
+        <span>Mentor Card (Marcus V.)</span>
+        <span class="badge-pill" style="color: #10B981; background: rgba(16, 185, 129, 0.1);">Mentor</span>
+      </button>
+      <button class="template-btn" data-type="graphic" data-template="sponsor-anthropic" data-ext="png">
+        <span>Sponsor Card (Anthropic)</span>
+        <span class="badge-pill" style="color: #F59E0B; background: rgba(245, 158, 11, 0.1);">Sponsor</span>
+      </button>
+      <button class="template-btn" data-type="graphic" data-template="countdown-24h" data-ext="png">
+        <span>24h Countdown Banner</span>
+        <span class="badge-pill" style="color: #EF4444; background: rgba(239, 68, 68, 0.1);">Countdown</span>
+      </button>
     </div>
   </aside>
 
@@ -397,10 +427,17 @@
       "sponsorship-brochure": "Official Sponsorship Brochure (5 Pages, A4)",
       "run-of-show": "Master Run-of-the-Show Timetable (3 Pages, A4)",
       "participant-handbook": "Participant Handbook & Survival Guide (4 Pages, A4)",
+      "selected-team-neuralflow": "Selected Team Social Card (1200x630)",
+      "selected-teams-roster": "Wave 1 Selected Teams Roster (1200x630)",
+      "judge-dr-aris-thorne": "Distinguished Judge Card: Dr. Aris Thorne",
+      "mentor-marcus-vance": "Technical Mentor Card: Marcus Vance",
+      "sponsor-anthropic": "Title Sponsor Card: Anthropic",
+      "countdown-24h": "24-Hour Final Countdown Announcement Banner",
     };
 
     let currentTemplate = "participant-selection";
     let currentType = "email";
+    let currentExt = "png";
     let isPlaintext = false;
 
     const templateBtns = document.querySelectorAll(".template-btn");
@@ -417,9 +454,10 @@
     const viewportDesktopBtn = document.getElementById("viewportDesktopBtn");
     const viewportMobileBtn = document.getElementById("viewportMobileBtn");
 
-    async function loadTemplate(name, type = "email") {
+    async function loadTemplate(name, type = "email", ext = "png") {
       currentTemplate = name;
       currentType = type;
+      currentExt = ext;
       activeTitle.textContent = templateTitles[name] || name;
 
       if (type === "document") {
@@ -434,6 +472,22 @@
         viewportFrame.className = "viewport-frame desktop";
         previewFrame.removeAttribute("srcdoc");
         previewFrame.src = `/output/documents/${name}.pdf`;
+        return;
+      }
+
+      if (type === "graphic") {
+        const fileExt = ext || "png";
+        activePath.textContent = `output/graphics/${name}.${fileExt}`;
+        openRawBtn.href = `/output/graphics/${name}.${fileExt}`;
+        openRawBtn.textContent = `Open / Download ${fileExt.toUpperCase()} ↗`;
+        deviceControls.style.display = "none";
+        viewHtmlBtn.style.display = "none";
+        viewTextBtn.style.display = "none";
+        viewportFrame.style.display = "block";
+        plaintextView.style.display = "none";
+        viewportFrame.className = "viewport-frame desktop";
+        previewFrame.removeAttribute("srcdoc");
+        previewFrame.src = `/output/graphics/${name}.${fileExt}`;
         return;
       }
 
@@ -478,7 +532,8 @@
         templateBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const type = btn.dataset.type || "email";
-        loadTemplate(btn.dataset.template, type);
+        const ext = btn.dataset.ext || "png";
+        loadTemplate(btn.dataset.template, type, ext);
       });
     });
 
@@ -486,14 +541,14 @@
       isPlaintext = false;
       viewHtmlBtn.classList.add("active");
       viewTextBtn.classList.remove("active");
-      loadTemplate(currentTemplate, currentType);
+      loadTemplate(currentTemplate, currentType, currentExt);
     });
 
     viewTextBtn.addEventListener("click", () => {
       isPlaintext = true;
       viewTextBtn.classList.add("active");
       viewHtmlBtn.classList.remove("active");
-      loadTemplate(currentTemplate, currentType);
+      loadTemplate(currentTemplate, currentType, currentExt);
     });
 
     viewportDesktopBtn.addEventListener("click", () => {
