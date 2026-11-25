@@ -239,6 +239,11 @@
       width: 640px;
     }
 
+    .viewport-frame.website-desktop {
+      width: 1100px;
+      max-width: 95%;
+    }
+
     .viewport-frame.mobile {
       width: 375px;
     }
@@ -341,6 +346,12 @@
         <span class="badge-pill" style="color: #2DD4BF; background: rgba(45, 212, 191, 0.1);">4 Pages</span>
       </button>
 
+      <div class="category-title" style="margin-top: 10px;">Hackathon Website (Page Root)</div>
+      <button class="template-btn" data-type="website" data-template="hackathon-website">
+        <span>Live Landing Page</span>
+        <span class="badge-pill" style="color: #38BDF8; background: rgba(56, 189, 248, 0.1);">Responsive</span>
+      </button>
+
       <div class="category-title" style="margin-top: 10px;">Announcement Graphics (PNG/SVG)</div>
       <button class="template-btn" data-type="graphic" data-template="selected-team-neuralflow" data-ext="png">
         <span>Selected Team (PNG)</span>
@@ -433,12 +444,14 @@
       "mentor-marcus-vance": "Technical Mentor Card: Marcus Vance",
       "sponsor-anthropic": "Title Sponsor Card: Anthropic",
       "countdown-24h": "24-Hour Final Countdown Announcement Banner",
+      "hackathon-website": "HackVelocity 2026 Official Landing Page (Responsive HTML)",
     };
 
     let currentTemplate = "participant-selection";
     let currentType = "email";
     let currentExt = "png";
     let isPlaintext = false;
+    let isMobileView = false;
 
     const templateBtns = document.querySelectorAll(".template-btn");
     const previewFrame = document.getElementById("previewFrame");
@@ -488,6 +501,27 @@
         viewportFrame.className = "viewport-frame desktop";
         previewFrame.removeAttribute("srcdoc");
         previewFrame.src = `/output/graphics/${name}.${fileExt}`;
+        return;
+      }
+
+      if (type === "website") {
+        activePath.textContent = "output/website/index.html";
+        openRawBtn.href = "/output/website/index.html";
+        openRawBtn.textContent = "Open Fullscreen Website ↗";
+        deviceControls.style.display = "flex";
+        viewHtmlBtn.style.display = "none";
+        viewTextBtn.style.display = "none";
+        viewportFrame.style.display = "block";
+        plaintextView.style.display = "none";
+        viewportFrame.className = isMobileView ? "viewport-frame mobile" : "viewport-frame website-desktop";
+        try {
+          const res = await fetch("/output/website/index.html");
+          const html = await res.text();
+          previewFrame.removeAttribute("src");
+          previewFrame.srcdoc = html;
+        } catch (err) {
+          console.error("Failed to load website preview:", err);
+        }
         return;
       }
 
@@ -552,12 +586,14 @@
     });
 
     viewportDesktopBtn.addEventListener("click", () => {
+      isMobileView = false;
       viewportDesktopBtn.classList.add("active");
       viewportMobileBtn.classList.remove("active");
-      viewportFrame.className = "viewport-frame desktop";
+      viewportFrame.className = currentType === "website" ? "viewport-frame website-desktop" : "viewport-frame desktop";
     });
 
     viewportMobileBtn.addEventListener("click", () => {
+      isMobileView = true;
       viewportMobileBtn.classList.add("active");
       viewportDesktopBtn.classList.remove("active");
       viewportFrame.className = "viewport-frame mobile";
