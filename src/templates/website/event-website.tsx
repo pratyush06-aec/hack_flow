@@ -59,8 +59,8 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           gap: 20,
         }}
       >
-        {/* Edition Micro-label */}
-        <Row style={{ justifyContent: "space-between", alignItems: "center" }}>
+        {/* Edition Micro-label (Clean, without admission badge) */}
+        <Row style={{ justifyContent: "start", alignItems: "center" }}>
           <Text
             style={{
               fontSize: 11,
@@ -71,17 +71,6 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
             }}
           >
             {meta.edition.toUpperCase()} • SAN FRANCISCO SPRINTS
-          </Text>
-          <Text
-            style={{
-              fontSize: 11,
-              letterSpacing: 1.5,
-              textTransform: "uppercase",
-              color: "#C53B2C",
-              fontWeight: 700,
-            }}
-          >
-            ADMISSION: INVITATION & APPLICATION ONLY
           </Text>
         </Row>
 
@@ -126,7 +115,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           }}
         />
 
-        {/* Photo Caption & Logistics Row */}
+        {/* Photo Caption & Logistics Row - SPREAD ACROSS FULL WIDTH */}
         <Row
           style={{
             justifyContent: "space-between",
@@ -134,15 +123,44 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
             padding: [8, 0],
           }}
         >
-          <Text style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase" }}>
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: 1.5,
+              textTransform: "uppercase",
+              flex: 1,
+              textAlign: "left",
+            }}
+          >
             DATE: {dates.displayDate.toUpperCase()}
           </Text>
 
-          <Text style={{ fontSize: 11, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase", color: "#444444" }}>
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: 1,
+              textTransform: "uppercase",
+              color: "#444444",
+              flex: 2,
+              textAlign: "center",
+            }}
+          >
             VENUE: {location.venueName.toUpperCase()} — {location.city.toUpperCase()}
           </Text>
 
-          <Text style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: "#C53B2C" }}>
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: 1.5,
+              textTransform: "uppercase",
+              color: "#C53B2C",
+              flex: 1,
+              textAlign: "right",
+            }}
+          >
             BOUNTY: {prizes[0]?.amount || "$50,000"} PURSE
           </Text>
         </Row>
@@ -158,6 +176,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           gap: 32,
         }}
       >
+        {/* SPREAD ACROSS FULL WIDTH */}
         <Row style={{ justifyContent: "space-between", alignItems: "center" }}>
           <Heading
             level={2}
@@ -166,11 +185,22 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
               fontWeight: 800,
               letterSpacing: -1,
               color: "#111111",
+              flex: "none",
             }}
           >
             THE SPRINT IN METRICS
           </Heading>
-          <Text style={{ fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: "#666666", fontWeight: 700 }}>
+          <Text
+            style={{
+              fontSize: 10,
+              letterSpacing: 2,
+              textTransform: "uppercase",
+              color: "#666666",
+              fontWeight: 700,
+              flex: 1,
+              textAlign: "right",
+            }}
+          >
             EMPIRICAL DATA • AUDITED 2026
           </Text>
         </Row>
@@ -328,7 +358,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
 
       <Divider style={{ borderTop: "1px solid #111111" }} />
 
-      {/* 5. TRACKS & CHALLENGES (EDITORIAL GRID) */}
+      {/* 5. TRACKS & CHALLENGES (EDITORIAL GRID) - SPREAD ACROSS FULL WIDTH */}
       <Section
         style={{
           padding: [56, 32],
@@ -337,7 +367,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
         }}
       >
         <Row style={{ justifyContent: "space-between", alignItems: "end" }}>
-          <Column style={{ gap: 6 }}>
+          <Column style={{ gap: 6, flex: "none" }}>
             <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#666666" }}>
               RESEARCH DOMAINS & SPECS
             </Text>
@@ -354,7 +384,17 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
               TRACKS & CHALLENGES
             </Heading>
           </Column>
-          <Text style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: "#C53B2C", textTransform: "uppercase" }}>
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: 1.5,
+              color: "#C53B2C",
+              textTransform: "uppercase",
+              flex: 1,
+              textAlign: "right",
+            }}
+          >
             04 FORMAL CATEGORIES
           </Text>
         </Row>
@@ -413,7 +453,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
         }}
       >
         <Row style={{ justifyContent: "space-between", alignItems: "end" }}>
-          <Column style={{ gap: 6 }}>
+          <Column style={{ gap: 6, flex: "none" }}>
             <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#666666" }}>
               SYNCHRONIZED TIMETABLE
             </Text>
@@ -430,7 +470,17 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
               RUN-OF-THE-SHOW
             </Heading>
           </Column>
-          <Text style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: "#111111", textTransform: "uppercase" }}>
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: 1.5,
+              color: "#111111",
+              textTransform: "uppercase",
+              flex: 1,
+              textAlign: "right",
+            }}
+          >
             ALL TIMES PACIFIC (UTC-7)
           </Text>
         </Row>
@@ -485,7 +535,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
         }}
       >
         <Row style={{ justifyContent: "space-between", alignItems: "end" }}>
-          <Column style={{ gap: 6 }}>
+          <Column style={{ gap: 6, flex: "none" }}>
             <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#666666" }}>
               FACULTY & JURY
             </Text>
@@ -502,7 +552,17 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
               THE PEOPLE BEHIND THE IDEAS
             </Heading>
           </Column>
-          <Text style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: "#C53B2C", textTransform: "uppercase" }}>
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: 1.5,
+              color: "#C53B2C",
+              textTransform: "uppercase",
+              flex: 1,
+              textAlign: "right",
+            }}
+          >
             EVALUATION COMMITTEE
           </Text>
         </Row>
@@ -572,7 +632,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
         }}
       >
         <Row style={{ justifyContent: "space-between", alignItems: "end" }}>
-          <Column style={{ gap: 6 }}>
+          <Column style={{ gap: 6, flex: "none" }}>
             <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#666666" }}>
               PATRONS & INSTITUTIONAL PARTNERS
             </Text>
@@ -589,7 +649,17 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
               OUR SUPPORTERS
             </Heading>
           </Column>
-          <Text style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: "#111111", textTransform: "uppercase" }}>
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: 1.5,
+              color: "#111111",
+              textTransform: "uppercase",
+              flex: 1,
+              textAlign: "right",
+            }}
+          >
             INDUSTRY LEADER ALLIANCE
           </Text>
         </Row>
@@ -643,7 +713,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
 
       <Divider style={{ borderTop: "1px solid #DADADA" }} />
 
-      {/* 9. FREQUENTLY ASKED QUESTIONS */}
+      {/* 9. FREQUENTLY ASKED QUESTIONS (CLEANED) */}
       <Section
         style={{
           padding: [56, 32],
@@ -651,27 +721,19 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           gap: 32,
         }}
       >
-        <Row style={{ justifyContent: "space-between", alignItems: "end" }}>
-          <Column style={{ gap: 6 }}>
-            <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#666666" }}>
-              LOGISTICAL SPECIFICATIONS
-            </Text>
-            <Heading
-              level={2}
-              style={{
-                fontSize: 34,
-                fontWeight: 800,
-                letterSpacing: -1.5,
-                color: "#111111",
-                lineHeight: 1.05,
-              }}
-            >
-              FREQUENTLY ASKED QUESTIONS
-            </Heading>
-          </Column>
-          <Text style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: "#111111", textTransform: "uppercase" }}>
-            CURATED ADVISORY
-          </Text>
+        <Row style={{ justifyContent: "start", alignItems: "center" }}>
+          <Heading
+            level={2}
+            style={{
+              fontSize: 34,
+              fontWeight: 800,
+              letterSpacing: -1.5,
+              color: "#111111",
+              lineHeight: 1.05,
+            }}
+          >
+            FREQUENTLY ASKED QUESTIONS
+          </Heading>
         </Row>
 
         <Grid columns={2} style={{ gap: 24 }}>

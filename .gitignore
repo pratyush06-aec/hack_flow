@@ -10,5 +10,5 @@ __pycache__/
 Thumbs.db
 *.log
 *.tmp
-.env
+*.env
 .env.local
