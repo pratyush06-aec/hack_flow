@@ -12,6 +12,8 @@
     "test:watch": "vitest",
     "generate": "node --loader ts-node/esm scripts/generate-assets.ts",
     "generate:emails": "tsx scripts/generate-emails.ts",
+    "send:test": "tsx scripts/send-test-email.ts",
+    "preview:emails": "vite --open",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -20,6 +22,7 @@
     "@react-pdf/renderer": "^4.2.0",
     "@resvg/resvg-js": "^2.6.2",
     "clsx": "^2.1.1",
+    "nodemailer": "^10.6.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "satori": "^0.12.1",
@@ -28,6 +31,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.13.4",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
