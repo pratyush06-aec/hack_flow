@@ -351,10 +351,6 @@
         <span>Editorial Website</span>
         <span class="badge-pill" style="color: #C53B2C; background: rgba(197, 59, 44, 0.1);">Swiss/Lenbach</span>
       </button>
-      <button class="template-btn" data-type="website" data-template="tech-website">
-        <span>Systems Landing Page</span>
-        <span class="badge-pill" style="color: #38BDF8; background: rgba(56, 189, 248, 0.1);">Dark Theme</span>
-      </button>
 
       <div class="category-title" style="margin-top: 10px;">Announcement Graphics (PNG/SVG)</div>
       <button class="template-btn" data-type="graphic" data-template="selected-team-neuralflow" data-ext="png">
@@ -449,7 +445,6 @@
       "sponsor-anthropic": "Title Sponsor Card: Anthropic",
       "countdown-24h": "24-Hour Final Countdown Announcement Banner",
       "editorial-website": "HackVelocity 2026 Swiss Minimalist Editorial Website (Lenbachhaus Reference)",
-      "tech-website": "HackVelocity 2026 Systems Architecture Landing Page (Dark Theme)",
     };
 
     let currentTemplate = "participant-selection";
@@ -510,8 +505,8 @@
       }
 
       if (type === "website") {
-        const filePath = name === "tech-website" ? "/output/website/tech-index.html" : "/output/website/index.html";
-        activePath.textContent = filePath.replace(/^\//, "");
+        const filePath = "/output/website/index.html";
+        activePath.textContent = "output/website/index.html";
         openRawBtn.href = filePath;
         openRawBtn.textContent = "Open Fullscreen Website ↗";
         deviceControls.style.display = "flex";

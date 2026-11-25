@@ -74,19 +74,35 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           </Text>
         </Row>
 
-        {/* Hero Display Headline */}
-        <Heading
-          level={1}
-          style={{
-            fontSize: 72,
-            fontWeight: 800,
-            lineHeight: 0.95,
-            letterSpacing: -3,
-            color: "#111111",
-          }}
-        >
-          {meta.name.toUpperCase()}
-        </Heading>
+        {/* Hero Display Headline: Split Name and Year cleanly into two separate distinct lines */}
+        <Column style={{ gap: 4, alignItems: "start" }}>
+          <Heading
+            level={1}
+            style={{
+              fontSize: 76,
+              fontWeight: 800,
+              lineHeight: 0.92,
+              letterSpacing: -3,
+              color: "#111111",
+              mobile: { fontSize: 38, letterSpacing: -1 },
+            }}
+          >
+            HACKVELOCITY
+          </Heading>
+          <Heading
+            level={1}
+            style={{
+              fontSize: 76,
+              fontWeight: 800,
+              lineHeight: 0.92,
+              letterSpacing: -3,
+              color: "#111111",
+              mobile: { fontSize: 38, letterSpacing: -1 },
+            }}
+          >
+            2026
+          </Heading>
+        </Column>
 
         {/* Hero Subtitle Statement */}
         <Heading
@@ -206,59 +222,59 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
         </Row>
 
         <Row style={{ gap: 32, alignItems: "start" }} stackOnMobile={true}>
-          {/* Left: 6-metric Broadsheet Grid (60%) */}
+          {/* Left: 6-metric Broadsheet Grid (60%) - SPREAD EVENLY ACROSS FULL WIDTH */}
           <Column style={{ flex: 1.5, gap: 24 }}>
-            <Grid columns={3} style={{ gap: 24 }}>
-              <Column style={{ gap: 4 }}>
-                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0 }}>
+            <Grid columns={3} stackOnMobile={false} style={{ gap: 24, mobile: { gap: 14 } }}>
+              <Column style={{ gap: 4, alignItems: "center" }}>
+                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0, textAlign: "center", mobile: { fontSize: 32 } }}>
                   36
                 </Heading>
-                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase" }}>
+                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase", textAlign: "center" }}>
                   Hours of Building
                 </Text>
               </Column>
 
-              <Column style={{ gap: 4 }}>
-                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0 }}>
+              <Column style={{ gap: 4, alignItems: "center" }}>
+                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0, textAlign: "center", mobile: { fontSize: 32 } }}>
                   500+
                 </Heading>
-                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase" }}>
+                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase", textAlign: "center" }}>
                   Selected Hackers
                 </Text>
               </Column>
 
-              <Column style={{ gap: 4 }}>
-                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0 }}>
+              <Column style={{ gap: 4, alignItems: "center" }}>
+                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0, textAlign: "center", mobile: { fontSize: 32 } }}>
                   04
                 </Heading>
-                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase" }}>
+                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase", textAlign: "center" }}>
                   Max Team Capacity
                 </Text>
               </Column>
 
-              <Column style={{ gap: 4 }}>
-                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#C53B2C", lineHeight: 1.0 }}>
+              <Column style={{ gap: 4, alignItems: "center" }}>
+                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#C53B2C", lineHeight: 1.0, textAlign: "center", mobile: { fontSize: 32 } }}>
                   $50K
                 </Heading>
-                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase" }}>
+                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase", textAlign: "center" }}>
                   Total Prize Pool
                 </Text>
               </Column>
 
-              <Column style={{ gap: 4 }}>
-                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0 }}>
+              <Column style={{ gap: 4, alignItems: "center" }}>
+                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0, textAlign: "center", mobile: { fontSize: 32 } }}>
                   40+
                 </Heading>
-                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase" }}>
+                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase", textAlign: "center" }}>
                   Research Labs
                 </Text>
               </Column>
 
-              <Column style={{ gap: 4 }}>
-                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0 }}>
+              <Column style={{ gap: 4, alignItems: "center" }}>
+                <Heading level={1} style={{ fontSize: 52, fontWeight: 800, color: "#111111", lineHeight: 1.0, textAlign: "center", mobile: { fontSize: 32 } }}>
                   100%
                 </Heading>
-                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase" }}>
+                <Text style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1.5, color: "#666666", textTransform: "uppercase", textAlign: "center" }}>
                   Open Creator IP
                 </Text>
               </Column>

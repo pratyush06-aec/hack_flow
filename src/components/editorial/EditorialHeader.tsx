@@ -1,4 +1,4 @@
-import { Section, Row, Column, Heading, Menu, Divider, Button } from "@hyper-elements/react";
+import { Section, Row, Column, Heading, Link, Divider, Button } from "@hyper-elements/react";
 import type { EventMeta, EventDates } from "@/config/types";
 
 export interface EditorialHeaderProps {
@@ -9,9 +9,19 @@ export interface EditorialHeaderProps {
 
 /**
  * EditorialHeader: Swiss modernist broadsheet masthead.
- * Inspired by Lenbachhaus: Massive bold wordmark, clean registration CTA, hairline rules, compact menu.
+ * Inspired by Lenbachhaus: Massive bold wordmark, clean registration CTA, hairline rules, evenly distributed navigation.
  */
 export function EditorialHeader({ registrationUrl = "#register" }: EditorialHeaderProps) {
+  const navItems = [
+    { text: "ABOUT", href: "#about" },
+    { text: "NUMBERS", href: "#numbers" },
+    { text: "TRACKS", href: "#tracks" },
+    { text: "SCHEDULE", href: "#schedule" },
+    { text: "SPEAKERS", href: "#speakers" },
+    { text: "SPONSORS", href: "#sponsors" },
+    { text: "FAQ", href: "#faq" },
+  ];
+
   return (
     <Section
       style={{
@@ -65,27 +75,32 @@ export function EditorialHeader({ registrationUrl = "#register" }: EditorialHead
         }}
       />
 
-      {/* Navigation Directory Bar */}
-      <Menu
-        items={[
-          { text: "ABOUT", href: "#about" },
-          { text: "NUMBERS", href: "#numbers" },
-          { text: "TRACKS", href: "#tracks" },
-          { text: "SCHEDULE", href: "#schedule" },
-          { text: "SPEAKERS", href: "#speakers" },
-          { text: "SPONSORS", href: "#sponsors" },
-          { text: "FAQ", href: "#faq" },
-        ]}
-        separator=" / "
-        layout="horizontal"
+      {/* Navigation Directory Bar: SPREAD EVENLY ACROSS FULL WIDTH */}
+      <Row
         style={{
-          fontSize: 11,
-          fontWeight: 600,
-          color: "#111111",
-          justifyContent: "start",
-          letterSpacing: 1.2,
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 12,
         }}
-      />
+      >
+        {navItems.map((item) => (
+          <Link
+            key={item.text}
+            href={item.href}
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: 1.5,
+              color: "#111111",
+              textDecoration: "none",
+              flex: "none",
+            }}
+          >
+            {item.text}
+          </Link>
+        ))}
+      </Row>
     </Section>
   );
 }
