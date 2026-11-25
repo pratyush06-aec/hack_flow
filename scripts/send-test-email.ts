@@ -1,55 +1,23 @@
 import nodemailer from "nodemailer";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { loadAppEnv } from "../src/config/env";
 
-// Load .env using standard library Node.js 20+ feature (Ponytail standard)
-try {
-  process.loadEnvFile();
-} catch {
-  // If .env file doesn't exist yet, we will handle and report gracefully below
-}
+async function sendTestEmail() {
+  const env = loadAppEnv();
 
-interface SmtpConfig {
-  host: string;
-  port: number;
-  secure: boolean;
-  user: string;
-  pass: string;
-  senderName: string;
-  senderEmail: string;
-  recipient: string;
-}
-
-function getSmtpConfig(): SmtpConfig {
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-
-  if (!user || !pass) {
-    console.error("\n❌ Missing SMTP Credentials in .env!");
+  if (!env.smtpUser || !env.smtpPass) {
+    console.error("\n❌ Missing or Placeholder SMTP Credentials!");
     console.error("--------------------------------------------------");
-    console.error("To send a live test email via Gmail SMTP, please:");
-    console.error("1. Copy .env.example to .env:  cp .env.example .env");
+    console.error("HackFlow checked .env.local and .env, but valid credentials were not found.");
+    console.error("To send a live test email via Gmail SMTP:");
+    console.error("1. Open .env.local (or .env)");
     console.error("2. Set SMTP_USER to your Gmail address");
     console.error("3. Set SMTP_PASS to your 16-character Google App Password");
     console.error("   (Generate at: https://myaccount.google.com/apppasswords)");
-    console.error("4. Set TEST_RECIPIENT to the email address you want to receive the test\n");
+    console.error("4. Set TEST_RECIPIENT to your email address\n");
     process.exit(1);
   }
-
-  return {
-    host: process.env.SMTP_HOST || "smtp.gmail.com",
-    port: parseInt(process.env.SMTP_PORT || "465", 10),
-    secure: process.env.SMTP_SECURE !== "false",
-    user,
-    pass: pass.replace(/\s+/g, ""), // Strip spaces from Google 16-char code
-    senderName: process.env.SENDER_NAME || "HackVelocity 2026 Team",
-    senderEmail: process.env.SENDER_EMAIL || user,
-    recipient: process.env.TEST_RECIPIENT || user,
-  };
-}
-
-async function sendTestEmail() {
-  const config = getSmtpConfig();
 
   // Parse template argument from command line (e.g. --template participant-selection)
   const args = process.argv.slice(2);
@@ -59,8 +27,11 @@ async function sendTestEmail() {
     templateName = args[templateIdx + 1];
   }
 
+  const destination = env.testRecipient || env.smtpUser;
+
   console.log(`\n📧 Preparing live test email for: ${templateName}`);
-  console.log(`   Destination: ${config.recipient}`);
+  console.log(`   Destination: ${destination}`);
+  console.log(`   Sender Auth: ${env.smtpUser}`);
 
   // Load compiled HTML and plain-text output
   const htmlPath = path.resolve(process.cwd(), `output/emails/${templateName}.html`);
@@ -80,26 +51,26 @@ async function sendTestEmail() {
 
   // Create Nodemailer transport
   const transporter = nodemailer.createTransport({
-    host: config.host,
-    port: config.port,
-    secure: config.secure,
+    host: env.smtpHost,
+    port: env.smtpPort,
+    secure: env.smtpSecure,
     auth: {
-      user: config.user,
-      pass: config.pass,
+      user: env.smtpUser,
+      pass: env.smtpPass,
     },
   });
 
-  console.log(`🔄 Verifying connection to ${config.host}:${config.port}...`);
+  console.log(`🔄 Verifying connection to ${env.smtpHost}:${env.smtpPort}...`);
   try {
     await transporter.verify();
     console.log("✅ SMTP Authentication successful!");
   } catch (err: any) {
     console.error("\n❌ SMTP Connection / Authentication failed:");
     console.error(err.message || err);
-    console.error("\n💡 Common Gmail SMTP fixes:");
-    console.error("- Did you use your Google App Password instead of your normal password?");
+    console.error("\n💡 Common Gmail SMTP checks:");
+    console.error("- Did you use your 16-character Google App Password (not account password)?");
     console.error("- Is 2-Step Verification enabled on your Google Account?");
-    console.error("- Verify there are no typos in SMTP_USER in .env\n");
+    console.error("- Verify there are no typos in SMTP_USER in .env.local\n");
     process.exit(1);
   }
 
@@ -121,8 +92,8 @@ async function sendTestEmail() {
   console.log(`🚀 Dispatching email: "${subject}"...`);
 
   const info = await transporter.sendMail({
-    from: `"${config.senderName}" <${config.senderEmail}>`,
-    to: config.recipient,
+    from: `"${env.senderName}" <${env.senderEmail || env.smtpUser}>`,
+    to: destination,
     subject: `[TEST] ${subject}`,
     text: textContent,
     html: htmlContent,
@@ -131,10 +102,10 @@ async function sendTestEmail() {
   console.log("\n========================================================");
   console.log("🎉 Test email delivered successfully!");
   console.log(`   Message ID : ${info.messageId}`);
-  console.log(`   Sent to    : ${config.recipient}`);
+  console.log(`   Sent to    : ${destination}`);
   console.log(`   Template   : ${templateName}`);
   console.log("========================================================\n");
-  console.log("👉 Check your inbox (or spam folder) to inspect the email in your email client!");
+  console.log("👉 Check your inbox to inspect the rendered email!");
 }
 
 sendTestEmail().catch((err) => {

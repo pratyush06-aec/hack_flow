@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { validateEventConfig, EventConfigSchema } from "@/config/schema";
 import { sampleEventConfig } from "@/data/sample-event";
 import { createEventTheme } from "@/themes/event-theme";
+import { loadAppEnv } from "@/config/env";
 
 describe("EventConfig & Domain Validation", () => {
   it("successfully validates the benchmark sampleEventConfig", () => {
@@ -49,5 +50,12 @@ describe("EventConfig & Domain Validation", () => {
     expect(theme.tokens).toBeDefined();
     expect(theme.tokens.colors.brand).toEqual({ $token: "colors.brand" });
     expect(theme.radii.md).toBe("8px");
+  });
+
+  it("loads application environment defaults and detects configuration", () => {
+    const env = loadAppEnv();
+    expect(env.smtpHost).toBeDefined();
+    expect(env.smtpPort).toBe(465);
+    expect(typeof env.smtpSecure).toBe("boolean");
   });
 });
