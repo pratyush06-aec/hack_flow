@@ -9,6 +9,7 @@ import {
   Image,
   Divider,
   Button,
+  Html,
 } from "@hyper-elements/react";
 import type { EventConfig } from "@/config/types";
 import { sampleEventConfig } from "@/data/sample-event";
@@ -59,22 +60,23 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           gap: 20,
         }}
       >
-        {/* Edition Micro-label (Clean, without admission badge) */}
+        {/* Edition Micro-label (Fitted cleanly on one single line across all viewports) */}
         <Row style={{ justifyContent: "start", alignItems: "center" }}>
           <Text
             style={{
-              fontSize: 11,
-              letterSpacing: 2,
+              fontSize: 10,
+              letterSpacing: 1.5,
               textTransform: "uppercase",
               color: "#666666",
               fontWeight: 600,
+              mobile: { fontSize: 8.5, letterSpacing: 0.8 },
             }}
           >
             {meta.edition.toUpperCase()} • SAN FRANCISCO SPRINTS
           </Text>
         </Row>
 
-        {/* Hero Display Headline: Split Name and Year cleanly into two separate distinct lines */}
+        {/* Hero Display Headline: Split Name and Year cleanly into two separate distinct lines (Y fully fits on line 1) */}
         <Column style={{ gap: 4, alignItems: "start" }}>
           <Heading
             level={1}
@@ -84,7 +86,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
               lineHeight: 0.92,
               letterSpacing: -3,
               color: "#111111",
-              mobile: { fontSize: 38, letterSpacing: -1 },
+              mobile: { fontSize: 26, letterSpacing: -0.5, lineHeight: 1.0 },
             }}
           >
             HACKVELOCITY
@@ -97,7 +99,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
               lineHeight: 0.92,
               letterSpacing: -3,
               color: "#111111",
-              mobile: { fontSize: 38, letterSpacing: -1 },
+              mobile: { fontSize: 26, letterSpacing: -0.5, lineHeight: 1.0 },
             }}
           >
             2026
@@ -506,30 +508,52 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
             <Column key={item.id} style={{ gap: 0 }}>
               <Row
                 style={{
-                  padding: [16, 24],
+                  padding: [18, 28],
                   alignItems: "center",
                   justifyContent: "space-between",
+                  width: "100%",
                 }}
                 stackOnMobile={true}
               >
-                <Row style={{ gap: 24, alignItems: "center" }}>
-                  <Text style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1, color: "#111111", width: 85 }}>
-                    {item.time}
-                  </Text>
-                  <Column style={{ gap: 2 }}>
-                    <Text style={{ fontSize: 14, fontWeight: 700, color: "#111111" }}>
-                      {item.title}
-                    </Text>
-                    {item.description && (
-                      <Text style={{ fontSize: 12, color: "#666666" }}>
-                        {item.description}
-                      </Text>
-                    )}
-                  </Column>
-                </Row>
+                {/* 1. Time Column (Fixed Width on left) */}
+                <Text
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 800,
+                    letterSpacing: 1,
+                    color: "#111111",
+                    width: 95,
+                    flex: "none",
+                  }}
+                >
+                  {item.time}
+                </Text>
 
+                {/* 2. Title & Description Column (Spreads across middle, flex: 1) */}
+                <Column style={{ gap: 3, flex: 1, padding: [0, 24] }}>
+                  <Text style={{ fontSize: 14, fontWeight: 700, color: "#111111" }}>
+                    {item.title}
+                  </Text>
+                  {item.description && (
+                    <Text style={{ fontSize: 12, color: "#666666", lineHeight: 1.45 }}>
+                      {item.description}
+                    </Text>
+                  )}
+                </Column>
+
+                {/* 3. Location Badge (Right aligned) */}
                 {item.location && (
-                  <Text style={{ fontSize: 11, fontWeight: 600, color: "#888888", letterSpacing: 1, textTransform: "uppercase" }}>
+                  <Text
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: "#888888",
+                      letterSpacing: 1,
+                      textTransform: "uppercase",
+                      flex: "none",
+                      textAlign: "right",
+                    }}
+                  >
                     📍 {item.location}
                   </Text>
                 )}
@@ -729,7 +753,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
 
       <Divider style={{ borderTop: "1px solid #DADADA" }} />
 
-      {/* 9. FREQUENTLY ASKED QUESTIONS (CLEANED) */}
+      {/* 9. FREQUENTLY ASKED QUESTIONS (HOVER-ACCORDION INTERACTION) */}
       <Section
         style={{
           padding: [56, 32],
@@ -752,34 +776,101 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           </Heading>
         </Row>
 
-        <Grid columns={2} style={{ gap: 24 }}>
-          {faqs.map((faq) => (
-            <Column
-              key={faq.question}
-              style={{
-                padding: 24,
-                gap: 10,
-                border: "1px solid #DADADA",
-                backgroundColor: "#FFFFFF",
-              }}
-            >
-              <Heading
-                level={3}
-                style={{
-                  fontSize: 15,
-                  fontWeight: 700,
-                  color: "#111111",
-                  lineHeight: 1.25,
-                }}
-              >
-                {faq.question}
-              </Heading>
-              <Text style={{ fontSize: 12.5, color: "#555555", lineHeight: 1.6 }}>
-                {faq.answer}
-              </Text>
-            </Column>
-          ))}
-        </Grid>
+        {/* Hover-expandable FAQ Accordion */}
+        <Html
+          html={`
+            <style>
+              .faq-accordion-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                width: 100%;
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+              }
+              .faq-accordion-card {
+                background: #FFFFFF;
+                border: 1px solid #DADADA;
+                padding: 22px 24px;
+                cursor: pointer;
+                transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+                outline: none;
+              }
+              .faq-accordion-card:hover, .faq-accordion-card:focus-within {
+                border-color: #111111;
+                background-color: #FAFAF8;
+                box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+              }
+              .faq-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 16px;
+              }
+              .faq-card-question {
+                font-size: 15px;
+                font-weight: 700;
+                color: #111111;
+                line-height: 1.3;
+                margin: 0;
+              }
+              .faq-card-icon {
+                font-size: 18px;
+                font-weight: 700;
+                color: #888888;
+                transition: transform 0.25s ease, color 0.25s ease;
+                flex-shrink: 0;
+                user-select: none;
+              }
+              .faq-accordion-card:hover .faq-card-icon, .faq-accordion-card:focus-within .faq-card-icon {
+                transform: rotate(45deg);
+                color: #C53B2C;
+              }
+              .faq-card-answer-box {
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                transition: max-height 0.35s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.25s ease, margin-top 0.25s ease;
+                margin-top: 0;
+              }
+              .faq-accordion-card:hover .faq-card-answer-box, .faq-accordion-card:focus-within .faq-card-answer-box {
+                max-height: 250px;
+                opacity: 1;
+                margin-top: 14px;
+              }
+              .faq-card-answer-text {
+                font-size: 12.5px;
+                color: #555555;
+                line-height: 1.6;
+                margin: 0;
+                border-top: 1px solid #EAEAE5;
+                padding-top: 12px;
+              }
+              @media (max-width: 768px) {
+                .faq-accordion-container {
+                  grid-template-columns: 1fr;
+                  gap: 16px;
+                }
+              }
+            </style>
+            <div class="faq-accordion-container">
+              ${faqs
+                .map(
+                  (faq) => `
+                <div class="faq-accordion-card" tabindex="0">
+                  <div class="faq-card-header">
+                    <h3 class="faq-card-question">${faq.question}</h3>
+                    <span class="faq-card-icon">+</span>
+                  </div>
+                  <div class="faq-card-answer-box">
+                    <p class="faq-card-answer-text">${faq.answer}</p>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `}
+        />
       </Section>
 
       {/* 10. REGISTRATION CALL TO ACTION SECTION */}
