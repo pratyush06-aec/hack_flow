@@ -1,0 +1,62 @@
+[HackVelocity 2026]
+
+HackVelocity 2026
+
+Spring Edition
+
+Distinguished Judge Invitation
+
+April 17–19, 2026
+
+Metropolis Innovation Center, San Francisco
+
+---
+
+OFFICIAL INVITATION
+
+DEAR DR. ELENA ROSTOVA,
+
+On behalf of the HackVelocity 2026 organizing committee, it is an honor to invite you to serve on our distinguished panel of judges for this year's hackathon.
+
+Given your distinguished leadership and pioneering research in distributed neural architectures, your expert perspective would be invaluable in evaluating the next generation of autonomous AI and distributed systems created by over 500 competitive engineers.
+
+Judging Engagement Details
+
+Judging Date
+
+Sunday, April 19, 2026
+
+Time Commitment
+
+11:00 AM – 3:30 PM UTC (Approx. 4.5 hours)
+
+---
+
+Location & Format
+
+Metropolis Innovation Center (In-Person Exhibition Hall) or Private Remote Stream
+
+Core Evaluation Criteria
+
+1. Technical Depth (35%): Complexity, systems elegance, architectural resilience, and code quality.
+2. Originality & Innovation (25%): Novel approaches to autonomous tool-use and decentralized infrastructure.
+3. Execution & Usability (25%): Working demo, functional reliability, and interface polish.
+4. Impact & Scalability (15%): Potential for open-source adoption or venture growth.
+
+Accept Judging Invitation → (https://hackvelocity2026.dev/judges/accept)
+
+Unable to attend? Please let us know or recommend a colleague (mailto:organizers@hackvelocity.dev)
+
+---
+
+HackVelocity 2026
+
+Organized by HackVelocity Foundation.
+Need assistance? Reach out to organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)
+
+Official Links
+
+Website (https://hackvelocity2026.dev) • Discord (https://discord.gg/hackvelocity) • Twitter (https://x.com/hackvelocity)
+
+© 2026 HackVelocity Foundation. All rights reserved.
+You received this notification regarding your role in HackVelocity 2026.

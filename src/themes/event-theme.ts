@@ -4,6 +4,7 @@ import type { EventBranding } from "@/config/types";
 /**
  * Creates a calibrated Hyper Elements theme from EventBranding tokens.
  * Enforces Emil Kowalski motion standards & ibelick UI tokens.
+ * Note: Token keys must start with a letter and contain only letters and digits.
  */
 export function createEventTheme(branding: EventBranding) {
   const { colors, fonts } = branding;
@@ -17,7 +18,6 @@ export function createEventTheme(branding: EventBranding) {
       text: colors.text,
       muted: colors.muted,
       border: colors.border,
-      // Status badges
       success: "#10B981",
       warning: "#F59E0B",
       info: "#3B82F6",
@@ -30,8 +30,8 @@ export function createEventTheme(branding: EventBranding) {
       md: "16px",
       lg: "24px",
       xl: "32px",
-      "2xl": "48px",
-      "3xl": "64px",
+      xxl: "48px",
+      xxxl: "64px",
     },
     radii: {
       none: "0px",
@@ -52,10 +52,10 @@ export function createEventTheme(branding: EventBranding) {
       base: "16px",
       lg: "18px",
       xl: "20px",
-      "2xl": "24px",
-      "3xl": "30px",
-      "4xl": "36px",
-      "5xl": "48px",
+      xxl: "24px",
+      xxxl: "30px",
+      xxxxl: "36px",
+      xxxxxl: "48px",
     },
     lineHeights: {
       tight: 1.25,

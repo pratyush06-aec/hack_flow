@@ -1,0 +1,56 @@
+[HackVelocity 2026]
+
+HackVelocity 2026
+
+Spring Edition
+
+Participant Onboarding & Handbook
+
+April 17–19, 2026
+
+Metropolis Innovation Center, San Francisco
+
+---
+
+HACKER ONBOARDING
+
+WELCOME ABOARD, MARCUS VANCE!
+
+As a confirmed hacker representing team Team NeuralFlow, please review these essential arrival instructions, communication links, and venue access credentials before arriving at Metropolis Innovation Center.
+
+Venue Network & Portal Credentials
+
+High-Speed Wi-Fi SSID
+
+Metropolis-Guest-5G
+
+Wi-Fi Security Key
+
+hack-velocity-2026
+
+---
+
+Join Official Discord Community → (https://discord.gg/hackvelocity)
+
+Four Steps for Friday Check-In
+
+1. Arrival Window: Doors open Friday at 09:00 AM. Arrive before 10:30 AM to collect your badge, swags, and table assignment.
+2. Photo Identification: Bring a government-issued photo ID (or valid student ID) matching your registered name.
+3. Hardware & Software: Ensure development environments, Docker engines, and Git clients are pre-installed on your laptop.
+4. Code of Conduct: HackVelocity is committed to a harassment-free and inclusive experience for all builders. Respect your peers and follow all volunteer instructions.
+
+Access Hacker Portal (https://hackvelocity2026.dev/portal)
+
+---
+
+HackVelocity 2026
+
+Organized by HackVelocity Foundation.
+Need assistance? Reach out to organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)
+
+Official Links
+
+Website (https://hackvelocity2026.dev) • Discord (https://discord.gg/hackvelocity) • Twitter (https://x.com/hackvelocity)
+
+© 2026 HackVelocity Foundation. All rights reserved.
+You received this notification regarding your role in HackVelocity 2026.
