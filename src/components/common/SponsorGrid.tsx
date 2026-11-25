@@ -1,4 +1,3 @@
-import React from "react";
 import { Section, Row, Column, Text, Link, Image } from "@hyper-elements/react";
 import type { Sponsor } from "@/config/types";
 

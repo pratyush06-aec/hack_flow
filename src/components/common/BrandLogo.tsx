@@ -1,4 +1,3 @@
-import React from "react";
 import { Image, Text, Row, Column } from "@hyper-elements/react";
 
 interface BrandLogoProps {

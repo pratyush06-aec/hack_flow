@@ -1,4 +1,3 @@
-import React from "react";
 import { Row, Column, Text } from "@hyper-elements/react";
 import { Badge } from "./Badge";
 import type { ScheduleItem } from "@/config/types";

@@ -1,11 +1,9 @@
 import { describe, it, expect } from "vitest";
-import React from "react";
 import { Email, render, validate } from "@hyper-elements/react";
 import { sampleEventConfig } from "@/data/sample-event";
 import {
   EventHeader,
   EventFooter,
-  Badge,
   ProfileCard,
   ScheduleCard,
   SponsorGrid,

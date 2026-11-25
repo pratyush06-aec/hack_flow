@@ -1,4 +1,3 @@
-import React from "react";
 import { Section, Row, Column, Text, Link, Span, Divider, LineBreak } from "@hyper-elements/react";
 import type { EventMeta } from "@/config/types";
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { Section, Row, Column, Text, Divider } from "@hyper-elements/react";
 import { BrandLogo } from "./BrandLogo";
 import { Badge } from "./Badge";

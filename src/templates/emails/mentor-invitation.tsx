@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Email,
   Section,
@@ -10,7 +9,6 @@ import {
   Button,
   Divider,
   LineBreak,
-  Link,
 } from "@hyper-elements/react";
 import { EventHeader, EventFooter, Badge } from "@/components/common";
 import { createEventTheme } from "@/themes/event-theme";
@@ -142,7 +140,7 @@ export function MentorInvitationEmail({
             <Column style={{ width: "50%", gap: 4 }}>
               <Text style={{ fontSize: 12, color: "#64748B" }}>Primary Office Hours</Text>
               <Text style={{ fontSize: 13, fontWeight: 700, color: "#F8FAFC" }}>
-                Saturday, April 18
+                {mentorshipSlots}
               </Text>
             </Column>
           </Row>

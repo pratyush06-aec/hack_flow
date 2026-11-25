@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Email,
   Section,
@@ -85,7 +84,7 @@ export function JudgeInvitationEmail({
             lineHeight: 1.25,
           }}
         >
-          Dear {judgeName},
+          Dear {judgeName}{companyOrAffiliation ? ` (${companyOrAffiliation})` : ""},
         </Heading>
 
         <Text

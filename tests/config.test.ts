@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { validateEventConfig, EventConfigSchema } from "@/config/schema";
+import { validateEventConfig } from "@/config/schema";
 import { sampleEventConfig } from "@/data/sample-event";
 import { createEventTheme } from "@/themes/event-theme";
 import { loadAppEnv } from "@/config/env";

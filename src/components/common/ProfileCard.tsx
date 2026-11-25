@@ -1,4 +1,3 @@
-import React from "react";
 import { Row, Column, Text, Image } from "@hyper-elements/react";
 import { Badge } from "./Badge";
 import type { PersonProfile } from "@/config/types";

@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Email,
   Section,
@@ -10,7 +9,6 @@ import {
   Button,
   Divider,
   LineBreak,
-  Link,
 } from "@hyper-elements/react";
 import { EventHeader, EventFooter, Badge } from "@/components/common";
 import { createEventTheme } from "@/themes/event-theme";
