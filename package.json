@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "generate": "node --loader ts-node/esm scripts/generate-assets.ts",
     "generate:emails": "tsx scripts/generate-emails.ts",
+    "generate:documents": "tsx scripts/generate-documents.tsx",
     "send:test": "tsx scripts/send-test-email.ts",
     "preview:emails": "vite --open",
     "typecheck": "tsc --noEmit"
