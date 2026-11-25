@@ -360,7 +360,7 @@
     <div class="stage">
       <!-- HTML Iframe View -->
       <div id="viewportFrame" class="viewport-frame desktop">
-        <iframe id="previewFrame" src="/output/emails/participant-selection.html"></iframe>
+        <iframe id="previewFrame"></iframe>
       </div>
 
       <!-- Plain Text Preformatted View -->
@@ -405,7 +405,13 @@
       activePath.textContent = `output/emails/${name}.${isPlaintext ? "txt" : "html"}`;
       openRawBtn.href = `/output/emails/${name}.${isPlaintext ? "txt" : "html"}`;
 
-      previewFrame.src = `/output/emails/${name}.html`;
+      try {
+        const res = await fetch(`/output/emails/${name}.html`);
+        const html = await res.text();
+        previewFrame.srcdoc = html;
+      } catch (err) {
+        console.error("Failed to load email preview:", err);
+      }
 
       if (isPlaintext) {
         try {
@@ -416,6 +422,9 @@
         }
       }
     }
+
+    // Initial load
+    loadTemplate("participant-selection");
 
     templateBtns.forEach(btn => {
       btn.addEventListener("click", () => {
