@@ -185,15 +185,15 @@ export function ThankYouEmail({
             </Text>
           </Column>
 
-          {/* Center Column: Editorial Photography */}
+          {/* Center Column: Editorial Photography (Luxury Newspaper Reference) */}
           <Column style={{ flex: 1.15, alignItems: "center" }}>
             <Image
               src={{
-                src: "/assets/selection.jpg",
+                src: "/assets/download-wrapped.jpg",
                 width: 190,
-                height: 245,
+                height: 238,
               }}
-              alt="Celebration of hackathon achievements and demo day"
+              alt="Editorial portrait of person holding HackVelocity newspaper wrapped on April 18th"
               style={{
                 width: "100%",
                 borderRadius: 0,
