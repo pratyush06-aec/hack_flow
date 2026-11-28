@@ -9,6 +9,7 @@ import {
   Button,
   Divider,
   Image,
+  Link,
 } from "@hyper-elements/react";
 import type { EventConfig } from "@/config/types";
 import { editorialTheme } from "@/themes/editorial-theme";
@@ -94,7 +95,7 @@ export function ParticipantSelectionEmail({
             <Heading
               level={2}
               style={{
-                fontSize: 24,
+                fontSize: 22,
                 fontWeight: 800,
                 fontFamily: "Georgia, 'Times New Roman', serif",
                 fontStyle: "italic",
@@ -104,7 +105,7 @@ export function ParticipantSelectionEmail({
                 lineHeight: 1.0,
               }}
             >
-              The Daily Sprint
+              {config.meta.name}
             </Heading>
           </Column>
 
@@ -202,15 +203,15 @@ export function ParticipantSelectionEmail({
             </Text>
           </Column>
 
-          {/* Center Column: Editorial Photography */}
+          {/* Center Column: Editorial Photography (selection.jpg) */}
           <Column style={{ flex: 1.15, alignItems: "center" }}>
             <Image
               src={{
-                src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&h=500&fit=crop&q=80",
+                src: "/assets/selection.jpg",
                 width: 190,
                 height: 245,
               }}
-              alt="Hacker team builder with camera"
+              alt="Densely packed crowd in dramatic spotlight illuminating selected hackers"
               style={{
                 width: "100%",
                 borderRadius: 0,
@@ -281,7 +282,7 @@ export function ParticipantSelectionEmail({
           </Button>
         </Row>
 
-        {/* 8. SOLID DARK BANNER / TICKER (From mail.jpg: JULIET GOT THIS! ✱ ...) */}
+        {/* 8. SOLID DARK BANNER / TICKER (Official Social Links) */}
         <Column
           style={{
             backgroundColor: "#111111",
@@ -292,7 +293,7 @@ export function ParticipantSelectionEmail({
         >
           <Text
             style={{
-              fontSize: 11,
+              fontSize: 10.5,
               fontWeight: 800,
               letterSpacing: 1.5,
               color: "#FFFFFF",
@@ -301,7 +302,33 @@ export function ParticipantSelectionEmail({
               lineHeight: 1.3,
             }}
           >
-            JULIET GOT THIS! ✱ {teamName.toUpperCase()} GOT THIS! ✱ 500 BUILDERS ✱ $50K PURSE
+            <Link
+              href={config.meta.websiteUrl}
+              style={{ color: "#FFFFFF", textDecoration: "none" }}
+            >
+              WEBSITE
+            </Link>
+            {" ✱ "}
+            <Link
+              href={config.meta.socialLinks.discord || "https://discord.gg/hackvelocity"}
+              style={{ color: "#FFFFFF", textDecoration: "none" }}
+            >
+              DISCORD
+            </Link>
+            {" ✱ "}
+            <Link
+              href={config.meta.socialLinks.twitter || "https://x.com/hackvelocity"}
+              style={{ color: "#FFFFFF", textDecoration: "none" }}
+            >
+              TWITTER / X
+            </Link>
+            {" ✱ "}
+            <Link
+              href={config.meta.socialLinks.github || "https://github.com/hackvelocity"}
+              style={{ color: "#FFFFFF", textDecoration: "none" }}
+            >
+              GITHUB
+            </Link>
           </Text>
         </Column>
 

@@ -1,57 +1,45 @@
-[HackVelocity 2026]
+REGISTRATION RECEIVED
 
-HackVelocity 2026
+HACKVELOCITY 2026
 
-Spring Edition
-
-Application Acknowledgement
-
-April 17–19, 2026
-
-Metropolis Innovation Center, San Francisco
+ENTRY LOGGED
 
 ---
 
-REGISTRATION RECEIVED
+---
 
-WE'VE RECEIVED YOUR APPLICATION, ELENA ROSTOVA!
+APPLICATION RECEIVED!
 
-Thank you for applying to HackVelocity 2026. Your submission has been logged into our admissions review system. Our technical review committee is currently reviewing applications on a rolling basis.
+WELCOME, ELENA ROSTOVA — SUBMISSION LOGGED
 
-Application Summary
+---
 
-Application ID
+APPLICATION MANIFEST
+
+Your application has entered our review queue.
+
+APPLICATION REF
 
 APP-2026-1049
 
-Date Submitted
+Submitted: March 28, 2026
 
-March 28, 2026
+[Black and white crowd with a dramatic spotlight]
 
----
+EVALUATION PIPELINE
 
-Preferred Track
+Preferred Track: Autonomous Agents & Tool-Use.
 
-Autonomous Agents & Tool-Use
-
-What to Expect Next
-
-1. Review Window: Reviewers evaluate project proposals, GitHub profiles, and architectural intent.
-2. Selection Decisions: Team invitations will be dispatched on or before April 8, 2026.
-3. Preparation: In the meantime, join our community Discord to connect with fellow hackers and participate in pre-event AMAs.
-
-Questions about your registration? Email our admissions team at organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)
+Our review committee evaluates GitHub repos, system architecture proposals, and team depth on a rolling basis. Selection notices dispatch by April 8, 2026.
 
 ---
 
-HackVelocity 2026
+Thank you for applying to HackVelocity 2026. We look forward to reviewing your vision and witnessing what your team builds when the spotlight turns on.
 
-Organized by HackVelocity Foundation.
-Need assistance? Reach out to organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)
+Explore Event Schedule & Tracks → (https://hackvelocity2026.dev)
 
-Official Links
+WEBSITE (https://hackvelocity2026.dev) ✱ DISCORD (https://discord.gg/hackvelocity) ✱ TWITTER / X (https://x.com/hackvelocity) ✱ GITHUB (https://github.com/hackvelocity)
 
-Website (https://hackvelocity2026.dev) • Discord (https://discord.gg/hackvelocity) • Twitter (https://x.com/hackvelocity)
+HACKVELOCITY 2026 • METROPOLIS INNOVATION CENTER — SAN FRANCISCO
 
-© 2026 HackVelocity Foundation. All rights reserved.
-You received this notification regarding your role in HackVelocity 2026.
+Official notification dispatched to Elena Rostova. Questions? Email organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)

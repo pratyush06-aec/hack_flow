@@ -1,58 +1,49 @@
-[HackVelocity 2026]
-
-HackVelocity 2026
-
-Spring Edition
-
-Final Event Countdown
-
-April 17–19, 2026
-
-Metropolis Innovation Center, San Francisco
-
----
-
 STARTS IN 24 HOURS
 
-THE COUNTDOWN IS ON, ALEX RIVERS!
+HACKVELOCITY 2026
 
-HackVelocity 2026 begins tomorrow! Team Team NeuralFlow should report to Metropolis Innovation Center promptly on Friday at 09:00 AM.
-
-Arrival & Reporting Details
-
-Check-in Starts
-
-Friday at 09:00 AM
-
-Opening Ceremony
-
-11:00 AM Sharp
+FINAL COUNTDOWN
 
 ---
 
-Venue Address
+---
 
-Metropolis Innovation Center — 500 Tech Boulevard, Innovation District, San Francisco
+24 HOURS TO GO!
+
+READY YOUR REPOS, ALEX RIVERS • REPORTING: FRIDAY AT 09:00 AM
+
+---
+
+SCHEDULE HIGHLIGHTS
+
+• 09:00 AM — Doors & Breakfast
+
+• 11:00 AM — Keynote & Tracks
+
+• 12:00 PM — Hacking Timer Starts
+
+• 03:00 PM — Systems Workshop
+
+[Crowd awaiting hackathon kickoff]
 
 What to Pack in Your Bag
 
-✓ Government photo ID (required for physical security check-in).
-✓ Laptop, chargers, power extensions, and testing hardware.
-✓ Comfortable clothing and light jacket (auditoriums get chilly).
-✓ Reusable water bottle and personal toiletries.
+• Laptop, chargers & power strips.
 
-View Full Weekend Schedule → (https://hackvelocity2026.dev)
+• Government-issued photo ID.
+
+• Hardware devkits, testing phones.
+
+• Sleeping bag, jacket & water bottle.
 
 ---
 
-HackVelocity 2026
+Over 500 builders arrive tomorrow morning at Metropolis Innovation Center. Prepare your dev stack and get ready for 36 hours of focused creation.
 
-Organized by HackVelocity Foundation.
-Need assistance? Reach out to organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)
+Get Venue Directions & Maps → (https://maps.google.com/?q=Metropolis+Innovation+Center)
 
-Official Links
+WEBSITE (https://hackvelocity2026.dev) ✱ DISCORD (https://discord.gg/hackvelocity) ✱ TWITTER / X (https://x.com/hackvelocity) ✱ GITHUB (https://github.com/hackvelocity)
 
-Website (https://hackvelocity2026.dev) • Discord (https://discord.gg/hackvelocity) • Twitter (https://x.com/hackvelocity)
+HACKVELOCITY 2026 • METROPOLIS INNOVATION CENTER — SAN FRANCISCO
 
-© 2026 HackVelocity Foundation. All rights reserved.
-You received this notification regarding your role in HackVelocity 2026.
+Dispatched to Alex Rivers (Team NeuralFlow). Emergency desk: organizers@hackvelocity.dev

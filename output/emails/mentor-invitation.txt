@@ -1,57 +1,43 @@
-[HackVelocity 2026]
+MENTORSHIP OPPORTUNITY
 
-HackVelocity 2026
+HACKVELOCITY 2026
 
-Spring Edition
-
-Mentor & Technical Advisor Invitation
-
-April 17–19, 2026
-
-Metropolis Innovation Center, San Francisco
+TECHNICAL ADVISOR
 
 ---
 
-MENTORSHIP OPPORTUNITY
+---
 
-SHAPE THE FUTURE OF ENGINEERING, DAVID KIM
+GUIDE THE BUILDERS!
 
-Hackathons are where career-defining breakthroughs happen. At HackVelocity 2026, 500+ developers will spend 36 intense hours pushing the boundaries of Autonomous Agents & Distributed Systems.
+DAVID KIM • TECHNICAL ADVISOR ONBOARDING
 
-We would love to invite you to join as a Technical Mentor. Your real-world guidance can help unblock architectural bottlenecks, prevent dead-ends, and inspire teams to achieve greatness.
+---
 
-Mentorship Commitment
+MENTORSHIP FOCUS
 
-Recommended Availability
+We invite you to mentor teams in Autonomous Agents & Distributed Systems.
 
-2 to 4 Hours Flexible
+Over 500 builders will be tackling real-world problems. Your feedback unblocks critical technical barriers during active sprint hours.
 
-Primary Office Hours
+[Mentorship and builder collaboration]
+
+OFFICE HOURS
+
+SUGGESTED SLOTS
 
 Saturday, April 18 (Morning & Afternoon Office Hours)
 
+Private faculty lounge, curated meals, and high-speed Wi-Fi provided throughout your stay.
+
 ---
 
-Format: Mentors rotate across team tables, host 15-minute 1-on-1 desk consultations, or answer questions via dedicated Discord track channels.
-
-What We Offer Our Mentors
-
-• Exclusive access to the private Mentor & Speaker Lounge with high-speed Wi-Fi and quiet workspaces.
-• Full VIP catering, barista coffee, and invitation to the private VIP post-hackathon dinner.
-• High-visibility mentor profile on the hackathon website, mobile app, and printed event guides.
+Your leadership creates ripples that outlast the weekend. Join our faculty and help these ambitious ideas cross the finish line.
 
 Confirm Mentorship Availability → (https://hackvelocity2026.dev/mentors/accept)
 
----
+WEBSITE (https://hackvelocity2026.dev) ✱ DISCORD (https://discord.gg/hackvelocity) ✱ TWITTER / X (https://x.com/hackvelocity) ✱ GITHUB (https://github.com/hackvelocity)
 
-HackVelocity 2026
+HACKVELOCITY 2026 • METROPOLIS INNOVATION CENTER — SAN FRANCISCO
 
-Organized by HackVelocity Foundation.
-Need assistance? Reach out to organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)
-
-Official Links
-
-Website (https://hackvelocity2026.dev) • Discord (https://discord.gg/hackvelocity) • Twitter (https://x.com/hackvelocity)
-
-© 2026 HackVelocity Foundation. All rights reserved.
-You received this notification regarding your role in HackVelocity 2026.
+Invitation extended to David Kim. Faculty coordinator: organizers@hackvelocity.dev

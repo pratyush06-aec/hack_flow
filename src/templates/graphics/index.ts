@@ -2,3 +2,8 @@ export * from "./selected-teams-graphic";
 export * from "./speaker-card-graphic";
 export * from "./sponsor-graphic";
 export * from "./countdown-graphic";
+export {
+  default as TeamSelectionGraphic,
+  type SelectionAnnouncementProps,
+  selectionBackgroundSrc,
+} from "./team-selection";

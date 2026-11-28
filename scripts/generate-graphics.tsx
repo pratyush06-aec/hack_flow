@@ -1,3 +1,5 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import { sampleEventConfig } from "../src/data/sample-event";
 import { renderAndSaveGraphic } from "../src/renderers/render-image";
 import {
@@ -6,6 +8,8 @@ import {
   SpeakerCardGraphic,
   SponsorGraphic,
   CountdownGraphic,
+  TeamSelectionGraphic,
+  selectionBackgroundSrc,
 } from "../src/templates/graphics";
 
 async function generateAllGraphics() {
@@ -15,24 +19,69 @@ async function generateAllGraphics() {
   const mentor = sampleEventConfig.stakeholders.mentors[0];
   const titleSponsor = sampleEventConfig.sponsors[0];
 
+  const selectionBgPath = path.resolve(process.cwd(), "public/assets/selection.jpg");
+  let selectionBgBuffer: Buffer | undefined;
+  try {
+    selectionBgBuffer = await fs.readFile(selectionBgPath);
+  } catch {
+    // fallback if file not found
+  }
+
   const graphics = [
     {
       name: "selected-team-neuralflow",
       title: "Selected Team Card (PNG 1200x630)",
       element: <IndividualTeamGraphic config={sampleEventConfig} />,
       format: "png" as const,
+      images: undefined,
     },
     {
       name: "selected-team-neuralflow",
       title: "Selected Team Card (SVG Vector)",
       element: <IndividualTeamGraphic config={sampleEventConfig} />,
       format: "svg" as const,
+      images: undefined,
     },
     {
       name: "selected-teams-roster",
       title: "Wave 1 Teams Roster (PNG 1200x630)",
       element: <BatchTeamsGraphic config={sampleEventConfig} />,
       format: "png" as const,
+      images: undefined,
+    },
+    {
+      name: "team-selection",
+      title: "Cinematic Monochrome Announcement Graphic (1080x1458)",
+      element: (
+        <TeamSelectionGraphic
+          eventName={sampleEventConfig.meta.name}
+          edition={sampleEventConfig.meta.edition}
+          selectedTeams={100}
+          headline="YOU MADE IT."
+          websiteUrl={sampleEventConfig.meta.websiteUrl}
+          width={1080}
+          height={1458}
+        />
+      ),
+      format: "png" as const,
+      images: selectionBgBuffer ? { [selectionBackgroundSrc]: selectionBgBuffer } : undefined,
+    },
+    {
+      name: "team-selection-instagram",
+      title: "Cinematic Monochrome Instagram Portrait (1080x1350)",
+      element: (
+        <TeamSelectionGraphic
+          eventName={sampleEventConfig.meta.name}
+          edition={sampleEventConfig.meta.edition}
+          selectedTeams={100}
+          headline="YOU MADE IT."
+          websiteUrl={sampleEventConfig.meta.websiteUrl}
+          width={1080}
+          height={1350}
+        />
+      ),
+      format: "png" as const,
+      images: selectionBgBuffer ? { [selectionBackgroundSrc]: selectionBgBuffer } : undefined,
     },
     {
       name: "judge-dr-aris-thorne",
@@ -46,6 +95,7 @@ async function generateAllGraphics() {
         />
       ),
       format: "png" as const,
+      images: undefined,
     },
     {
       name: "mentor-marcus-vance",
@@ -59,12 +109,14 @@ async function generateAllGraphics() {
         />
       ),
       format: "png" as const,
+      images: undefined,
     },
     {
       name: "sponsor-anthropic",
       title: "Title Sponsor Appreciation Card (PNG 1200x630)",
       element: <SponsorGraphic config={sampleEventConfig} sponsor={titleSponsor} />,
       format: "png" as const,
+      images: undefined,
     },
     {
       name: "countdown-24h",
@@ -78,6 +130,7 @@ async function generateAllGraphics() {
         />
       ),
       format: "png" as const,
+      images: undefined,
     },
   ];
 
@@ -87,6 +140,7 @@ async function generateAllGraphics() {
         outputDir: "output/graphics",
         filename: item.name,
         format: item.format,
+        images: item.images,
       });
 
       const kb = (saved.byteSize / 1024).toFixed(1);

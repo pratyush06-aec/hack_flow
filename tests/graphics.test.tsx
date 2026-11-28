@@ -7,6 +7,8 @@ import {
   SpeakerCardGraphic,
   SponsorGraphic,
   CountdownGraphic,
+  TeamSelectionGraphic,
+  selectionBackgroundSrc,
 } from "@/templates/graphics";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -84,6 +86,33 @@ describe("Visual Communication Assets / Canvas Renderer (Phase 4)", () => {
     expect(result.image).toBeDefined();
     expect(result.image.length).toBeGreaterThan(1000);
     expect(result.image[0]).toBe(0x89);
+  });
+
+  it("renders TeamSelectionGraphic to valid cinematic PNG bytes", async () => {
+    const bgBuffer = await fs.readFile(path.resolve(process.cwd(), "public/assets/selection.jpg"));
+    const result = await renderGraphic(
+      <TeamSelectionGraphic
+        eventName="HackVelocity 2026"
+        edition="Spring Edition"
+        selectedTeams={100}
+        headline="YOU MADE IT."
+        websiteUrl="hackvelocity2026.dev"
+        width={1080}
+        height={1458}
+      />,
+      {
+        images: {
+          [selectionBackgroundSrc]: bgBuffer,
+        },
+      }
+    );
+
+    expect(result.image).toBeDefined();
+    expect(result.image.length).toBeGreaterThan(1000);
+    expect(result.width).toBe(1080);
+    expect(result.height).toBe(1458);
+    expect(result.image[0]).toBe(0x89);
+    expect(result.image[1]).toBe(0x50);
   });
 
   it("renderAndSaveGraphic saves a PNG file to the output directory", async () => {

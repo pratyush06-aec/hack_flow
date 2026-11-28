@@ -607,8 +607,9 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           </Text>
         </Row>
 
+        {/* Row 1: Judges Committee (3 Columns on Desktop) */}
         <Grid columns={3} style={{ gap: 24 }}>
-          {[...stakeholders.judges, ...stakeholders.mentors.slice(0, 1)].map((person) => (
+          {stakeholders.judges.map((person) => (
             <Column
               key={person.id}
               style={{
@@ -688,6 +689,89 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
             </Column>
           ))}
         </Grid>
+
+        {/* Row 2: Solo Faculty / Mentor Card (David Kim) - Centered on Desktop Web View Only */}
+        {stakeholders.mentors.slice(0, 1).map((person) => (
+          <Row key={person.id} style={{ justifyContent: "center" }}>
+            <Column
+              style={{
+                width: 380,
+                gap: 12,
+                backgroundColor: "#FFFFFF",
+                border: "1px solid #DADADA",
+                padding: 16,
+              }}
+            >
+              <Image
+                src={{
+                  src: person.avatarUrl,
+                  width: 360,
+                  height: 400,
+                }}
+                alt={person.name}
+                style={{
+                  width: "100%",
+                }}
+              />
+
+              <Heading
+                level={3}
+                style={{
+                  fontSize: 18,
+                  fontWeight: 800,
+                  letterSpacing: -0.5,
+                  color: "#111111",
+                  lineHeight: 1.1,
+                  textAlign: "center",
+                  mobile: { textAlign: "left" },
+                }}
+              >
+                {person.name.toUpperCase()}
+              </Heading>
+
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  color: "#111111",
+                  textTransform: "uppercase",
+                  letterSpacing: 1,
+                  textAlign: "center",
+                  mobile: { textAlign: "left" },
+                }}
+              >
+                {person.title}
+              </Text>
+
+              <Text
+                style={{
+                  fontSize: 11,
+                  color: "#666666",
+                  textTransform: "uppercase",
+                  letterSpacing: 1,
+                  textAlign: "center",
+                  mobile: { textAlign: "left" },
+                }}
+              >
+                {person.company}
+              </Text>
+
+              {person.bio && (
+                <Text
+                  style={{
+                    fontSize: 12,
+                    color: "#555555",
+                    lineHeight: 1.4,
+                    textAlign: "center",
+                    mobile: { textAlign: "left" },
+                  }}
+                >
+                  {person.bio}
+                </Text>
+              )}
+            </Column>
+          </Row>
+        ))}
       </Section>
 
       <Divider style={{ borderTop: "1px solid #DADADA" }} />
