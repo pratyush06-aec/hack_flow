@@ -12,6 +12,8 @@ import {
   selectionBackgroundSrc,
   NewspaperComingSoon,
   newspaperBackgroundSrc,
+  NewspaperCollage,
+  newspaperCollageBackgroundSrc,
 } from "../src/templates/graphics";
 
 async function generateAllGraphics() {
@@ -33,6 +35,14 @@ async function generateAllGraphics() {
   let downloadBgBuffer: Buffer | undefined;
   try {
     downloadBgBuffer = await fs.readFile(downloadBgPath);
+  } catch {
+    // fallback if file not found
+  }
+
+  const backgroundBgPath = path.resolve(process.cwd(), "public/assets/background.jpg");
+  let backgroundBgBuffer: Buffer | undefined;
+  try {
+    backgroundBgBuffer = await fs.readFile(backgroundBgPath);
   } catch {
     // fallback if file not found
   }
@@ -136,6 +146,22 @@ async function generateAllGraphics() {
       ),
       format: "png" as const,
       images: downloadBgBuffer ? { [newspaperBackgroundSrc]: downloadBgBuffer } : undefined,
+    },
+    {
+      name: "hackflow-press",
+      title: "The HackFlow Press Newspaper Collage (1080x1920)",
+      element: (
+        <NewspaperCollage
+          eventName={sampleEventConfig.meta.name}
+          edition={sampleEventConfig.meta.edition}
+          headline="BREAKING THE ORDINARY."
+          subtitle="A new generation of builders is arriving."
+          publicationDate={sampleEventConfig.dates.displayDate}
+          websiteUrl={sampleEventConfig.meta.websiteUrl}
+        />
+      ),
+      format: "png" as const,
+      images: backgroundBgBuffer ? { [newspaperCollageBackgroundSrc]: backgroundBgBuffer } : undefined,
     },
     {
       name: "judge-dr-aris-thorne",

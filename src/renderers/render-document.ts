@@ -29,7 +29,24 @@ export async function renderDocument(
   element: ReactElement,
   options?: DocumentRenderOptions
 ): Promise<DocumentRenderResult> {
-  const result: PdfResult = await renderPdf(element, options);
+  const defaultImages: Record<string, Uint8Array> = {};
+  const watermarkPath = path.resolve(process.cwd(), "public/assets/background-watermark.png");
+  try {
+    const buf = await fs.readFile(watermarkPath);
+    defaultImages["/assets/background-watermark.png"] = buf;
+  } catch {
+    // fallback if file not yet written
+  }
+
+  const mergedOptions: DocumentRenderOptions = {
+    ...options,
+    images: {
+      ...defaultImages,
+      ...options?.images,
+    },
+  };
+
+  const result: PdfResult = await renderPdf(element, mergedOptions);
   return {
     pdf: result.pdf,
     diagnostics: result.diagnostics || [],

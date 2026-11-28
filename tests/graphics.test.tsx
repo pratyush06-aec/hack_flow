@@ -12,6 +12,8 @@ import {
   NewspaperComingSoon,
   NewspaperCampaign,
   newspaperBackgroundSrc,
+  NewspaperCollage,
+  newspaperCollageBackgroundSrc,
 } from "@/templates/graphics";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -188,6 +190,44 @@ describe("Visual Communication Assets / Canvas Renderer (Phase 4)", () => {
     expect(result.width).toBe(1080);
     expect(result.height).toBe(1350);
     expect(result.image[0]).toBe(0x89);
+  });
+
+  it("renders NewspaperCollage (The HackFlow Press) to valid editorial PNG bytes", async () => {
+    const bgPath = path.resolve(process.cwd(), "public/assets/background.jpg");
+    let bgBuffer: Buffer;
+    try {
+      bgBuffer = await fs.readFile(bgPath);
+    } catch {
+      bgBuffer = Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "base64"
+      );
+    }
+
+    const result = await renderGraphic(
+      <NewspaperCollage
+        eventName="HackVelocity 2026"
+        edition="Special Edition • Vol. 01"
+        headline="BREAKING THE ORDINARY."
+        subtitle="A NEW GENERATION OF BUILDERS IS ARRIVING."
+        publicationDate="April 17–19, 2026"
+        websiteUrl="hackvelocity2026.dev"
+        canvasWidth={1080}
+        canvasHeight={1920}
+      />,
+      {
+        images: {
+          [newspaperCollageBackgroundSrc]: bgBuffer,
+        },
+      }
+    );
+
+    expect(result.image).toBeDefined();
+    expect(result.image.length).toBeGreaterThan(1000);
+    expect(result.width).toBe(1080);
+    expect(result.height).toBe(1920);
+    expect(result.image[0]).toBe(0x89);
+    expect(result.image[1]).toBe(0x50);
   });
 
   it("renderAndSaveGraphic saves a PNG file to the output directory", async () => {

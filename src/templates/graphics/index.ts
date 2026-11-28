@@ -13,3 +13,14 @@ export {
   newspaperBackgroundSrc,
   type NewspaperCampaignProps,
 } from "./newspaper-coming-soon";
+export {
+  default as NewspaperCollage,
+  newspaperCollageBackgroundSrc,
+  newspaperCollageVariants,
+  type NewspaperCollageProps,
+  NewspaperMasthead,
+  EditorialHeadline,
+  PublicationMetadata,
+  NewspaperFooter,
+  CampaignOverlay,
+} from "./newspaper-collage";
