@@ -10,6 +10,8 @@ import {
   CountdownGraphic,
   TeamSelectionGraphic,
   selectionBackgroundSrc,
+  NewspaperComingSoon,
+  newspaperBackgroundSrc,
 } from "../src/templates/graphics";
 
 async function generateAllGraphics() {
@@ -27,7 +29,23 @@ async function generateAllGraphics() {
     // fallback if file not found
   }
 
-  const graphics = [
+  const downloadBgPath = path.resolve(process.cwd(), "public/assets/download.jpg");
+  let downloadBgBuffer: Buffer | undefined;
+  try {
+    downloadBgBuffer = await fs.readFile(downloadBgPath);
+  } catch {
+    // fallback if file not found
+  }
+
+  interface GraphicItem {
+    name: string;
+    title: string;
+    element: React.ReactElement;
+    format: "png" | "svg";
+    images?: Record<string, Buffer>;
+  }
+
+  const graphics: GraphicItem[] = [
     {
       name: "selected-team-neuralflow",
       title: "Selected Team Card (PNG 1200x630)",
@@ -82,6 +100,42 @@ async function generateAllGraphics() {
       ),
       format: "png" as const,
       images: selectionBgBuffer ? { [selectionBackgroundSrc]: selectionBgBuffer } : undefined,
+    },
+    {
+      name: "newspaper-coming-soon",
+      title: "Luxury Newspaper Editorial Campaign (1080x1350)",
+      element: (
+        <NewspaperComingSoon
+          eventName={sampleEventConfig.meta.name}
+          edition={sampleEventConfig.meta.edition}
+          headline="COMING SOON"
+          subtitle="A NEW GENERATION OF BUILDERS."
+          announcementDate={sampleEventConfig.dates.displayDate}
+          websiteUrl={sampleEventConfig.meta.websiteUrl}
+          width={1080}
+          height={1350}
+        />
+      ),
+      format: "png" as const,
+      images: downloadBgBuffer ? { [newspaperBackgroundSrc]: downloadBgBuffer } : undefined,
+    },
+    {
+      name: "newspaper-coming-soon-tall",
+      title: "Luxury Newspaper Campaign Tall (1080x1458)",
+      element: (
+        <NewspaperComingSoon
+          eventName={sampleEventConfig.meta.name}
+          edition={sampleEventConfig.meta.edition}
+          headline="COMING SOON"
+          subtitle="A NEW GENERATION OF BUILDERS."
+          announcementDate={sampleEventConfig.dates.displayDate}
+          websiteUrl={sampleEventConfig.meta.websiteUrl}
+          width={1080}
+          height={1458}
+        />
+      ),
+      format: "png" as const,
+      images: downloadBgBuffer ? { [newspaperBackgroundSrc]: downloadBgBuffer } : undefined,
     },
     {
       name: "judge-dr-aris-thorne",

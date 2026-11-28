@@ -87,21 +87,13 @@ export function RegistrationConfirmationEmail({
           <Divider style={{ borderTop: "1px solid #111111" }} />
         </Column>
 
-        {/* 3. DISPLAY HERO HEADLINE */}
-        <Heading
-          level={1}
-          style={{
-            fontSize: 44,
-            fontWeight: 900,
-            letterSpacing: -2,
-            lineHeight: 0.95,
-            textAlign: "center",
-            color: "#111111",
-            textTransform: "uppercase",
-          }}
-        >
-          APPLICATION RECEIVED!
-        </Heading>
+        {/* 3. DISPLAY HERO HEADLINE (Single line on desktop, cleanly breaks into 2 separate lines on mobile) */}
+        <Html
+          html={`<h1 style="margin: 0; color: #111111; font-family: 'Helvetica Neue', Arial, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 42px; font-weight: 900; line-height: 1.0; letter-spacing: -2px; text-align: center; text-transform: uppercase;">
+            <span style="display: inline-block; white-space: nowrap;">APPLICATION</span> <span style="display: inline-block; white-space: nowrap;">RECEIVED!</span>
+          </h1>`}
+          text="APPLICATION RECEIVED!"
+        />
 
         {/* 4. SUBTITLE */}
         <Heading

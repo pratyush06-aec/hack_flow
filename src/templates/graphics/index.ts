@@ -7,3 +7,9 @@ export {
   type SelectionAnnouncementProps,
   selectionBackgroundSrc,
 } from "./team-selection";
+export {
+  default as NewspaperComingSoon,
+  NewspaperCampaign,
+  newspaperBackgroundSrc,
+  type NewspaperCampaignProps,
+} from "./newspaper-coming-soon";

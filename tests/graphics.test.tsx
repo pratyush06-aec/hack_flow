@@ -9,6 +9,9 @@ import {
   CountdownGraphic,
   TeamSelectionGraphic,
   selectionBackgroundSrc,
+  NewspaperComingSoon,
+  NewspaperCampaign,
+  newspaperBackgroundSrc,
 } from "@/templates/graphics";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -113,6 +116,78 @@ describe("Visual Communication Assets / Canvas Renderer (Phase 4)", () => {
     expect(result.height).toBe(1458);
     expect(result.image[0]).toBe(0x89);
     expect(result.image[1]).toBe(0x50);
+  });
+
+  it("renders NewspaperComingSoon to valid luxury editorial PNG bytes", async () => {
+    const bgPath = path.resolve(process.cwd(), "public/assets/download.jpg");
+    let bgBuffer: Buffer;
+    try {
+      bgBuffer = await fs.readFile(bgPath);
+    } catch {
+      bgBuffer = Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "base64"
+      );
+    }
+
+    const result = await renderGraphic(
+      <NewspaperComingSoon
+        eventName="HackVelocity 2026"
+        edition="Spring Edition 2026"
+        headline="COMING SOON"
+        subtitle="A NEW GENERATION OF BUILDERS."
+        announcementDate="April 17–19, 2026"
+        websiteUrl="hackvelocity2026.dev"
+        backgroundImage={newspaperBackgroundSrc}
+        width={1080}
+        height={1350}
+      />,
+      {
+        images: {
+          [newspaperBackgroundSrc]: bgBuffer,
+        },
+      }
+    );
+
+    expect(result.image).toBeDefined();
+    expect(result.image.length).toBeGreaterThan(1000);
+    expect(result.width).toBe(1080);
+    expect(result.height).toBe(1350);
+    expect(result.image[0]).toBe(0x89); // PNG signature
+    expect(result.image[1]).toBe(0x50);
+  });
+
+  it("renders NewspaperCampaign registration variant to valid PNG bytes", async () => {
+    const bgPath = path.resolve(process.cwd(), "public/assets/download.jpg");
+    let bgBuffer: Buffer;
+    try {
+      bgBuffer = await fs.readFile(bgPath);
+    } catch {
+      bgBuffer = Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "base64"
+      );
+    }
+
+    const result = await renderGraphic(
+      <NewspaperCampaign
+        eventName="HackVelocity 2026"
+        edition="Spring Edition 2026"
+        variant="registration"
+        width={1080}
+        height={1350}
+      />,
+      {
+        images: {
+          [newspaperBackgroundSrc]: bgBuffer,
+        },
+      }
+    );
+
+    expect(result.image).toBeDefined();
+    expect(result.width).toBe(1080);
+    expect(result.height).toBe(1350);
+    expect(result.image[0]).toBe(0x89);
   });
 
   it("renderAndSaveGraphic saves a PNG file to the output directory", async () => {
