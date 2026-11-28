@@ -56,6 +56,17 @@ export default defineConfig({
     hmr: {
       overlay: false,
     },
+    watch: {
+      ignored: [
+        "**/output/**",
+        "**/assets/**",
+        "**/*.jpg",
+        "**/*.jpeg",
+        "**/*.png",
+        "**/*.pdf",
+        "**/*.svg",
+      ],
+    },
     fs: {
       allow: ["."],
     },
