@@ -154,15 +154,15 @@ export function RegistrationConfirmationEmail({
             </Column>
           </Column>
 
-          {/* Center Column: Editorial Photography */}
+          {/* Center Column: Editorial Photography (Luxury Newspaper Reference) */}
           <Column style={{ flex: 1.15, alignItems: "center" }}>
             <Image
               src={{
-                src: "/assets/selection.jpg",
+                src: "/assets/download.jpg",
                 width: 190,
-                height: 245,
+                height: 238,
               }}
-              alt="Black and white crowd with a dramatic spotlight"
+              alt="Editorial portrait of person holding HackVelocity newspaper in warm cinematic lighting"
               style={{
                 width: "100%",
                 borderRadius: 0,

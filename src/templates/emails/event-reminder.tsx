@@ -152,15 +152,15 @@ export function EventReminderEmail({
             </Text>
           </Column>
 
-          {/* Center Column: Editorial Photography (Luxury Newspaper Reference) */}
+          {/* Center Column: Editorial Photography (Crowd Spotlight Reference) */}
           <Column style={{ flex: 1.15, alignItems: "center" }}>
             <Image
               src={{
-                src: "/assets/download.jpg",
+                src: "/assets/selection.jpg",
                 width: 190,
-                height: 238,
+                height: 245,
               }}
-              alt="Editorial portrait of person holding The Hackathon Times newspaper in warm cinematic lighting"
+              alt="Densely packed crowd in dramatic spotlight illuminating selected hackers"
               style={{
                 width: "100%",
                 borderRadius: 0,
