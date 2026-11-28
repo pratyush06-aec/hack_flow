@@ -10,6 +10,7 @@ import {
   Divider,
   Image,
   Link,
+  Html,
 } from "@hyper-elements/react";
 import type { EventConfig } from "@/config/types";
 import { editorialTheme } from "@/themes/editorial-theme";
@@ -64,75 +65,32 @@ export function ParticipantSelectionEmail({
           border: "1px solid #DADADA",
         }}
       >
-        {/* 1. TOP BROADSHEET MASTHEAD (3 Boxes from mail.jpg) */}
-        <Row style={{ alignItems: "center" }}>
-          {/* Left: Breaking News Badge Box */}
-          <Column
+        {/* 1. TOP BROADSHEET MASTHEAD (Mobile & Desktop Optimized) */}
+        <Column style={{ alignItems: "center", gap: 8 }}>
+          <Heading
+            level={2}
             style={{
-              width: 130,
-              border: "1px solid #111111",
-              padding: [6, 8],
-              alignItems: "center",
+              fontSize: 26,
+              fontWeight: 800,
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontStyle: "italic",
+              letterSpacing: -0.5,
+              color: "#111111",
+              textAlign: "center",
+              lineHeight: 1.1,
             }}
           >
-            <Text
-              style={{
-                fontSize: 9,
-                fontWeight: 800,
-                letterSpacing: 1.5,
-                textAlign: "center",
-                textTransform: "uppercase",
-                color: "#111111",
-                lineHeight: 1.2,
-              }}
-            >
-              BREAKING NEWS
-            </Text>
-          </Column>
+            {config.meta.name}
+          </Heading>
 
-          {/* Center: Publication Wordmark Title */}
-          <Column style={{ flex: 1, alignItems: "center" }}>
-            <Heading
-              level={2}
-              style={{
-                fontSize: 22,
-                fontWeight: 800,
-                fontFamily: "Georgia, 'Times New Roman', serif",
-                fontStyle: "italic",
-                letterSpacing: -0.5,
-                color: "#111111",
-                textAlign: "center",
-                lineHeight: 1.0,
-              }}
-            >
-              {config.meta.name}
-            </Heading>
-          </Column>
-
-          {/* Right: Special Edition Badge Box */}
-          <Column
-            style={{
-              width: 130,
-              border: "1px solid #111111",
-              padding: [6, 8],
-              alignItems: "center",
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 9,
-                fontWeight: 800,
-                letterSpacing: 1.5,
-                textAlign: "center",
-                textTransform: "uppercase",
-                color: "#C53B2C",
-                lineHeight: 1.2,
-              }}
-            >
-              SPECIAL EDITION
-            </Text>
-          </Column>
-        </Row>
+          <Html
+            html={`<div style="text-align: center;">
+              <span style="display: inline-block; border: 1px solid #111111; padding: 3px 8px; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #111111; margin-right: 8px;">BREAKING NEWS</span>
+              <span style="display: inline-block; border: 1px solid #111111; padding: 3px 8px; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #C53B2C;">SPECIAL EDITION</span>
+            </div>`}
+            text="BREAKING NEWS • SPECIAL EDITION"
+          />
+        </Column>
 
         {/* 2. DOUBLE HAIRLINE RULE DIVIDER (From mail.jpg) */}
         <Column style={{ gap: 2 }}>
