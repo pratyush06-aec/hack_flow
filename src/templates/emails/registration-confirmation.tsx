@@ -170,7 +170,7 @@ export function RegistrationConfirmationEmail({
         <Text style={{ fontSize: 14, color: "#CBD5E1", lineHeight: 1.6 }}>
           1. <Span style={{ color: "#38BDF8", fontWeight: 600 }}>Review Window:</Span> Reviewers evaluate project proposals, GitHub profiles, and architectural intent.
           <LineBreak />
-          2. <Span style={{ color: "#38BDF8", fontWeight: 600 }}>Selection Decisions:</Span> Team invitations and waitlist notices will be dispatched on or before April 8, 2026.
+          2. <Span style={{ color: "#38BDF8", fontWeight: 600 }}>Selection Decisions:</Span> Team invitations will be dispatched on or before April 8, 2026.
           <LineBreak />
           3. <Span style={{ color: "#38BDF8", fontWeight: 600 }}>Preparation:</Span> In the meantime, join our community Discord to connect with fellow hackers and participate in pre-event AMAs.
         </Text>

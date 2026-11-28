@@ -5,7 +5,6 @@ import {
   ParticipantSelectionEmail,
   RegistrationConfirmationEmail,
   ParticipantOnboardingEmail,
-  WaitlistEmail,
   EventReminderEmail,
   JudgeInvitationEmail,
   MentorInvitationEmail,
@@ -70,22 +69,6 @@ describe("Phase 2: Email Pipeline & Template Compilation", () => {
     expect(res.html).toContain("Metropolis-Hacker-5G");
     expect(res.html).toContain("hack-velocity-2026");
     expect(res.text).toContain("Join Official Discord Community");
-  });
-
-  it("renders WaitlistEmail with status and priority reference", async () => {
-    const el = (
-      <WaitlistEmail
-        config={sampleEventConfig}
-        participantName="Jordan Taylor"
-        applicationId="WL-7721"
-      />
-    );
-
-    const res = await renderEmail(el);
-    expect(res.valid).toBe(true);
-    expect(res.html).toContain("WL-7721");
-    expect(res.html).toContain("WAITLIST STATUS");
-    expect(res.text).toContain("Jordan Taylor");
   });
 
   it("renders EventReminderEmail with countdown hours and packing checklist", async () => {

@@ -1,68 +1,37 @@
-[HackVelocity 2026]
+BREAKING NEWS
 
-HackVelocity 2026
+THE DAILY SPRINT
 
-Spring Edition
-
-Official Selection Announcement
-
-April 17–19, 2026
-
-Metropolis Innovation Center, San Francisco
+SPECIAL EDITION
 
 ---
 
-SELECTION CONFIRMED
+---
 
-CONGRATULATIONS, ALEX RIVERS! YOU'RE INVITED TO HACKVELOCITY 2026.
+YOU GOT THIS!
 
-Out of hundreds of competitive applications, the review committee was blown away by your proposal. We are thrilled to formally invite you and your team to compete in person at HackVelocity 2026 this April 17–19, 2026.
-
-Confirmed Team Credentials
-
-Team Name
-
-Team NeuralFlow
-
-Team Identifier
-
-HV-2026-9482
+KEEP BELIEVING IN YOURSELF — SELECTION CONFIRMED
 
 ---
 
-Event Dates
+EMBRACE THE JOURNEY, TRUST YOUR ABILITIES.
 
-April 17–19, 2026
+Unlock the doors of possibility with the key of self-belief. Out of over 1,400 competitive applications, the review committee was unanimous in selecting Team NeuralFlow (Team Ref: HV-2026-9482) for HackVelocity 2026. Embrace your inner strength and prepare to build the future.
 
-Venue
+[Hacker team builder with camera]
 
-Metropolis Innovation Center, San Francisco
+EVERY STEP FORWARD IS A VICTORY, TRUST THE PROCESS.
 
-Mandatory Confirmation Required
-
-Due to venue capacity, all selected teams must confirm attendance before April 10, 2026 at 11:59 PM UTC. Slots that are not confirmed by this date will be automatically offered to teams on our waitlist.
-
-Confirm Team Attendance → (https://hackvelocity2026.dev/confirm)
-
-Need to modify team roster? Visit Team Dashboard (https://hackvelocity2026.dev/onboarding)
-
-What We Provide for You:
-
-• Complete catering: 6 gourmet meals, midnight snacks, and artisan coffee.
-• Direct mentorship from industry leaders at Synthetix AI, HyperScale Cloud & Frontier Ventures.
-• Access to hardware lab (ESP32, Raspberry Pi 5, Edge TPU devkits).
-• Over $25,000 in cash bounties and grand champion prizes.
+Your journey is special, and every challenge helps you grow. Confirm your desk attendance by April 10, 2026 at 11:59 PM UTC. Access your credential manifest, join the builder discord, and prepare for 36 hours of relentless execution.
 
 ---
 
-HackVelocity 2026
+Trust the process and celebrate small victories that pave the way to your dreams. You've got the strength to turn aspirations into reality; your sprint is a canvas awaiting your unique architecture. Embrace the adventure, face uncertainties with a fearless heart, and remember: You got this! Believe in the incredible potential within your team.
 
-Organized by HackVelocity Foundation.
-Need assistance? Reach out to organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)
+Confirm Team Attendance & Onboarding → (https://hackvelocity2026.dev/confirm)
 
-Official Links
+JULIET GOT THIS! ✱ TEAM NEURALFLOW GOT THIS! ✱ 500 BUILDERS ✱ $50K PURSE
 
-Website (https://hackvelocity2026.dev) • Discord (https://discord.gg/hackvelocity) • Twitter (https://x.com/hackvelocity)
+HACKVELOCITY 2026 • METROPOLIS INNOVATION CENTER — SAN FRANCISCO
 
-© 2026 HackVelocity Foundation. All rights reserved.
-You received this notification regarding your role in HackVelocity 2026.
+Official notification dispatched to Alex Rivers. © 2026 HackVelocity 2026 Foundation. All rights reserved.

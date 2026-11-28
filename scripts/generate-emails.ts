@@ -5,7 +5,6 @@ import {
   ParticipantSelectionEmail,
   RegistrationConfirmationEmail,
   ParticipantOnboardingEmail,
-  WaitlistEmail,
   EventReminderEmail,
   JudgeInvitationEmail,
   MentorInvitationEmail,
@@ -45,14 +44,6 @@ async function generateAllEmails() {
         config: sampleEventConfig,
         participantName: "Marcus Vance",
         teamName: "Team NeuralFlow",
-      }),
-    },
-    {
-      name: "waitlist",
-      element: React.createElement(WaitlistEmail, {
-        config: sampleEventConfig,
-        participantName: "Jordan Taylor",
-        applicationId: "WL-2026-7721",
       }),
     },
     {

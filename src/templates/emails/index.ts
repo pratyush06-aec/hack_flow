@@ -2,7 +2,6 @@
 export * from "./participant-selection";
 export * from "./registration-confirmation";
 export * from "./participant-onboarding";
-export * from "./waitlist";
 export * from "./event-reminder";
 
 // Stakeholder Outreach Emails

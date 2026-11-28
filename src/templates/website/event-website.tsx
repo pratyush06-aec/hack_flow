@@ -638,21 +638,50 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
                   letterSpacing: -0.5,
                   color: "#111111",
                   lineHeight: 1.1,
+                  textAlign: "center",
+                  mobile: { textAlign: "left" },
                 }}
               >
                 {person.name.toUpperCase()}
               </Heading>
 
-              <Text style={{ fontSize: 11, fontWeight: 700, color: "#111111", textTransform: "uppercase", letterSpacing: 1 }}>
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  color: "#111111",
+                  textTransform: "uppercase",
+                  letterSpacing: 1,
+                  textAlign: "center",
+                  mobile: { textAlign: "left" },
+                }}
+              >
                 {person.title}
               </Text>
 
-              <Text style={{ fontSize: 11, color: "#666666", textTransform: "uppercase", letterSpacing: 1 }}>
+              <Text
+                style={{
+                  fontSize: 11,
+                  color: "#666666",
+                  textTransform: "uppercase",
+                  letterSpacing: 1,
+                  textAlign: "center",
+                  mobile: { textAlign: "left" },
+                }}
+              >
                 {person.company}
               </Text>
 
               {person.bio && (
-                <Text style={{ fontSize: 12, color: "#555555", lineHeight: 1.4 }}>
+                <Text
+                  style={{
+                    fontSize: 12,
+                    color: "#555555",
+                    lineHeight: 1.4,
+                    textAlign: "center",
+                    mobile: { textAlign: "left" },
+                  }}
+                >
                   {person.bio}
                 </Text>
               )}

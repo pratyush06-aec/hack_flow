@@ -78,7 +78,6 @@ async function sendTestEmail() {
     "participant-selection": "🎉 Congratulations! Your team is selected for HackVelocity 2026",
     "registration-confirmation": "Application Received: HackVelocity 2026",
     "participant-onboarding": "Participant Onboarding & Wi-Fi Credentials: HackVelocity 2026",
-    "waitlist": "Admissions Status Update: HackVelocity 2026",
     "event-reminder": "⏰ Reminder: HackVelocity 2026 begins in 24 hours!",
     "judge-invitation": "Official Invitation: Judge Panel for HackVelocity 2026",
     "mentor-invitation": "Mentorship Opportunity: HackVelocity 2026",

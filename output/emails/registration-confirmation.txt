@@ -37,7 +37,7 @@ Autonomous Agents & Tool-Use
 What to Expect Next
 
 1. Review Window: Reviewers evaluate project proposals, GitHub profiles, and architectural intent.
-2. Selection Decisions: Team invitations and waitlist notices will be dispatched on or before April 8, 2026.
+2. Selection Decisions: Team invitations will be dispatched on or before April 8, 2026.
 3. Preparation: In the meantime, join our community Discord to connect with fellow hackers and participate in pre-event AMAs.
 
 Questions about your registration? Email our admissions team at organizers@hackvelocity.dev (mailto:organizers@hackvelocity.dev)
