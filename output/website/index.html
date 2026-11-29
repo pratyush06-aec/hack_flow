@@ -255,6 +255,18 @@
                 letter-spacing: 1px;
                 color: #111111;
                 text-transform: uppercase;
+                opacity: 0;
+                transform: translateX(6px);
+                transition: opacity 0.25s ease,
+                            transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+                pointer-events: none;
+              }
+
+              .track-interactive-card:hover .track-card-bounty,
+              .track-interactive-card.is-active .track-card-bounty {
+                opacity: 1;
+                transform: translateX(0);
+                pointer-events: auto;
               }
 
               .track-card-title {
