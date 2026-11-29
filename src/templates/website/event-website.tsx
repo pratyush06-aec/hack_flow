@@ -568,6 +568,7 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
 
       {/* 7. JUDGES & MENTORS (PORTRAIT PHOTOGRAPHY GRID) */}
       <Section
+        id="speakers"
         style={{
           padding: [56, 32],
           backgroundColor: "#FFFFFF",
@@ -607,171 +608,312 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           </Text>
         </Row>
 
-        {/* Row 1: Judges Committee (3 Columns on Desktop) */}
-        <Grid columns={3} style={{ gap: 24 }}>
-          {stakeholders.judges.map((person) => (
-            <Column
-              key={person.id}
-              style={{
-                gap: 12,
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #DADADA",
-                padding: 16,
-              }}
-            >
-              <Image
-                src={{
-                  src: person.avatarUrl,
-                  width: 360,
-                  height: 400,
-                }}
-                alt={person.name}
-                style={{
-                  width: "100%",
-                }}
-              />
+        {/* Interactive Faculty & Jury Card Deck (Piled by default, spreads into positions on hover / scroll) */}
+        <Html
+          html={`
+            <style>
+              .faculty-deck-stage {
+                width: 100%;
+                position: relative;
+                padding: 12px 0 28px 0;
+                font-family: 'Helvetica Neue', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+                cursor: pointer;
+              }
 
-              <Heading
-                level={3}
-                style={{
-                  fontSize: 18,
-                  fontWeight: 800,
-                  letterSpacing: -0.5,
-                  color: "#111111",
-                  lineHeight: 1.1,
-                  textAlign: "center",
-                  mobile: { textAlign: "left" },
-                }}
-              >
-                {person.name.toUpperCase()}
-              </Heading>
+              .faculty-deck-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 14px;
+                background-color: #F4F4F0;
+                border: 1px solid #DADADA;
+                margin-bottom: 24px;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: #111111;
+                transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+                user-select: none;
+              }
 
-              <Text
-                style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  color: "#111111",
-                  textTransform: "uppercase",
-                  letterSpacing: 1,
-                  textAlign: "center",
-                  mobile: { textAlign: "left" },
-                }}
-              >
-                {person.title}
-              </Text>
+              #speakers:hover .faculty-deck-pill,
+              .faculty-deck-stage:hover .faculty-deck-pill,
+              .faculty-deck-stage.is-unpacked .faculty-deck-pill {
+                background-color: #111111;
+                color: #FFFFFF;
+                border-color: #111111;
+              }
 
-              <Text
-                style={{
-                  fontSize: 11,
-                  color: "#666666",
-                  textTransform: "uppercase",
-                  letterSpacing: 1,
-                  textAlign: "center",
-                  mobile: { textAlign: "left" },
-                }}
-              >
-                {person.company}
-              </Text>
+              .deck-pill-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background-color: #C53B2C;
+                display: inline-block;
+                transition: transform 0.3s ease, background-color 0.3s ease;
+              }
 
-              {person.bio && (
-                <Text
-                  style={{
-                    fontSize: 12,
-                    color: "#555555",
-                    lineHeight: 1.4,
-                    textAlign: "center",
-                    mobile: { textAlign: "left" },
-                  }}
-                >
-                  {person.bio}
-                </Text>
-              )}
-            </Column>
-          ))}
-        </Grid>
+              #speakers:hover .deck-pill-dot,
+              .faculty-deck-stage:hover .deck-pill-dot,
+              .faculty-deck-stage.is-unpacked .deck-pill-dot {
+                background-color: #2DD4BF;
+                transform: scale(1.3);
+              }
 
-        {/* Row 2: Solo Faculty / Mentor Card (David Kim) - Centered on Desktop Web View Only */}
-        {stakeholders.mentors.slice(0, 1).map((person) => (
-          <Row key={person.id} style={{ justifyContent: "center" }}>
-            <Column
-              style={{
-                width: 380,
-                gap: 12,
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #DADADA",
-                padding: 16,
-              }}
-            >
-              <Image
-                src={{
-                  src: person.avatarUrl,
-                  width: 360,
-                  height: 400,
-                }}
-                alt={person.name}
-                style={{
-                  width: "100%",
-                }}
-              />
+              .deck-text-expanded {
+                display: none;
+              }
 
-              <Heading
-                level={3}
-                style={{
-                  fontSize: 18,
-                  fontWeight: 800,
-                  letterSpacing: -0.5,
-                  color: "#111111",
-                  lineHeight: 1.1,
-                  textAlign: "center",
-                  mobile: { textAlign: "left" },
-                }}
-              >
-                {person.name.toUpperCase()}
-              </Heading>
+              #speakers:hover .deck-text-piled,
+              .faculty-deck-stage:hover .deck-text-piled,
+              .faculty-deck-stage.is-unpacked .deck-text-piled {
+                display: none;
+              }
 
-              <Text
-                style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  color: "#111111",
-                  textTransform: "uppercase",
-                  letterSpacing: 1,
-                  textAlign: "center",
-                  mobile: { textAlign: "left" },
-                }}
-              >
-                {person.title}
-              </Text>
+              #speakers:hover .deck-text-expanded,
+              .faculty-deck-stage:hover .deck-text-expanded,
+              .faculty-deck-stage.is-unpacked .deck-text-expanded {
+                display: inline;
+              }
 
-              <Text
-                style={{
-                  fontSize: 11,
-                  color: "#666666",
-                  textTransform: "uppercase",
-                  letterSpacing: 1,
-                  textAlign: "center",
-                  mobile: { textAlign: "left" },
-                }}
-              >
-                {person.company}
-              </Text>
+              /* Base Grid for 4 cards (3 in Row 1, 1 centered in Row 2) */
+              .faculty-deck-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+                width: 100%;
+                position: relative;
+              }
 
-              {person.bio && (
-                <Text
-                  style={{
-                    fontSize: 12,
-                    color: "#555555",
-                    lineHeight: 1.4,
-                    textAlign: "center",
-                    mobile: { textAlign: "left" },
-                  }}
-                >
-                  {person.bio}
-                </Text>
-              )}
-            </Column>
-          </Row>
-        ))}
+              .faculty-card {
+                background-color: #FFFFFF;
+                border: 1px solid #DADADA;
+                padding: 16px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+                transform-origin: center center;
+                transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+                            box-shadow 0.45s ease-out,
+                            border-color 0.25s ease-out;
+                will-change: transform;
+                user-select: none;
+              }
+
+              .faculty-card.card-1 {
+                grid-column: 1;
+                grid-row: 1;
+              }
+
+              .faculty-card.card-2 {
+                grid-column: 2;
+                grid-row: 1;
+              }
+
+              .faculty-card.card-3 {
+                grid-column: 3;
+                grid-row: 1;
+              }
+
+              .faculty-card.card-4 {
+                grid-column: 2;
+                grid-row: 2;
+                width: 100%;
+                max-width: 380px;
+                margin: 0 auto;
+              }
+
+              .faculty-card-img {
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
+                display: block;
+                border: 1px solid #111111;
+              }
+
+              .faculty-card-name {
+                font-size: 18px;
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                color: #111111;
+                line-height: 1.1;
+                margin: 0;
+                text-transform: uppercase;
+              }
+
+              .faculty-card-title {
+                font-size: 11px;
+                font-weight: 700;
+                color: #111111;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin: 0;
+              }
+
+              .faculty-card-company {
+                font-size: 11px;
+                color: #666666;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin: 0;
+              }
+
+              .faculty-card-bio {
+                font-size: 12px;
+                color: #555555;
+                line-height: 1.4;
+                margin: 0;
+              }
+
+              /* ------------------------------------------------------------- */
+              /* DEFAULT STATE: CARDS ARE ALWAYS PILED UP IN THE CENTER       */
+              /* ------------------------------------------------------------- */
+              @media (min-width: 769px) {
+                #speakers:not(:hover) .faculty-deck-stage:not(:hover):not(.is-unpacked) .faculty-card.card-1 {
+                  /* Card 1 (Dr. Elena Rostova): Top of pile, subtle angle */
+                  transform: translate3d(calc(100% + 24px - 4px), calc(50% + 12px - 6px), 0) rotate(-2deg);
+                  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.22), 0 0 0 1px #111111;
+                  z-index: 4;
+                }
+
+                #speakers:not(:hover) .faculty-deck-stage:not(:hover):not(.is-unpacked) .faculty-card.card-2 {
+                  /* Card 2 (Marcus Vance): Layer 3, right angle */
+                  transform: translate3d(8px, calc(50% + 12px + 4px), 0) rotate(3.5deg);
+                  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.16), 0 0 0 1px #DADADA;
+                  z-index: 3;
+                }
+
+                #speakers:not(:hover) .faculty-deck-stage:not(:hover):not(.is-unpacked) .faculty-card.card-3 {
+                  /* Card 3 (Priya Patel): Layer 2, left angle */
+                  transform: translate3d(calc(-100% - 24px - 6px), calc(50% + 12px + 8px), 0) rotate(-4deg);
+                  box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.13), 0 0 0 1px #DADADA;
+                  z-index: 2;
+                }
+
+                #speakers:not(:hover) .faculty-deck-stage:not(:hover):not(.is-unpacked) .faculty-card.card-4 {
+                  /* Card 4 (David Kim): Layer 1 (bottom), right angle */
+                  transform: translate3d(4px, calc(-50% - 12px - 4px), 0) rotate(5.5deg);
+                  box-shadow: 0 10px 20px -6px rgba(0, 0, 0, 0.10), 0 0 0 1px #DADADA;
+                  z-index: 1;
+                }
+              }
+
+              /* ------------------------------------------------------------- */
+              /* HOVER / UNPACKED: RENDERED AT CURRENT RESPECTIVE PLACES      */
+              /* ------------------------------------------------------------- */
+              #speakers:hover .faculty-card,
+              .faculty-deck-stage:hover .faculty-card,
+              .faculty-deck-stage.is-unpacked .faculty-card {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1) !important;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 0 0 1px #DADADA !important;
+                z-index: 1;
+              }
+
+              /* Individual card hover focus while unpacked */
+              #speakers:hover .faculty-card:hover,
+              .faculty-deck-stage:hover .faculty-card:hover,
+              .faculty-deck-stage.is-unpacked .faculty-card:hover {
+                transform: translate3d(0, -6px, 0) rotate(0deg) scale(1.02) !important;
+                border-color: #111111 !important;
+                box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.14), 0 0 0 1px #111111 !important;
+                z-index: 10 !important;
+              }
+
+              /* Active press feedback on cards */
+              .faculty-card:active {
+                transform: scale(0.97) !important;
+              }
+
+              /* Mobile responsiveness */
+              @media (max-width: 768px) {
+                .faculty-deck-grid {
+                  grid-template-columns: 1fr;
+                  gap: 20px;
+                }
+                .faculty-card.card-1 { grid-column: 1; grid-row: 1; }
+                .faculty-card.card-2 { grid-column: 1; grid-row: 2; }
+                .faculty-card.card-3 { grid-column: 1; grid-row: 3; }
+                .faculty-card.card-4 { grid-column: 1; grid-row: 4; max-width: 100%; }
+
+                #speakers:not(:hover) .faculty-deck-stage:not(:hover):not(.is-unpacked) .faculty-card.card-1 {
+                  transform: translate3d(0, 0, 0) rotate(-1.5deg);
+                  z-index: 4;
+                  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.20), 0 0 0 1px #111111;
+                }
+                #speakers:not(:hover) .faculty-deck-stage:not(:hover):not(.is-unpacked) .faculty-card.card-2 {
+                  transform: translate3d(6px, calc(-100% - 20px + 6px), 0) rotate(2.5deg);
+                  z-index: 3;
+                  box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.14), 0 0 0 1px #DADADA;
+                }
+                #speakers:not(:hover) .faculty-deck-stage:not(:hover):not(.is-unpacked) .faculty-card.card-3 {
+                  transform: translate3d(-6px, calc(-200% - 40px + 12px), 0) rotate(-3deg);
+                  z-index: 2;
+                  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.12), 0 0 0 1px #DADADA;
+                }
+                #speakers:not(:hover) .faculty-deck-stage:not(:hover):not(.is-unpacked) .faculty-card.card-4 {
+                  transform: translate3d(4px, calc(-300% - 60px + 18px), 0) rotate(4deg);
+                  z-index: 1;
+                  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.10), 0 0 0 1px #DADADA;
+                }
+              }
+            </style>
+
+            <div class="faculty-deck-stage" id="facultyDeckStage" title="Hover over cards to expand">
+              <div class="faculty-deck-pill">
+                <span class="deck-pill-dot"></span>
+                <span class="deck-pill-text deck-text-piled">COMMITTEE DECK (4 CARDS) • HOVER OR MOVE CURSOR TO UNPACK</span>
+                <span class="deck-pill-text deck-text-expanded">EVALUATION COMMITTEE • 4 PROFILES ACTIVE</span>
+              </div>
+
+              <div class="faculty-deck-grid">
+                <div class="faculty-card card-1">
+                  <img src="${stakeholders.judges[0]?.avatarUrl || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop"}" alt="${stakeholders.judges[0]?.name || "Dr. Elena Rostova"}" class="faculty-card-img" />
+                  <h3 class="faculty-card-name">${(stakeholders.judges[0]?.name || "Dr. Elena Rostova").toUpperCase()}</h3>
+                  <p class="faculty-card-title">${stakeholders.judges[0]?.title || "VP OF AI SYSTEMS"}</p>
+                  <p class="faculty-card-company">${stakeholders.judges[0]?.company || "SYNTHETIX AI"}</p>
+                  <p class="faculty-card-bio">${stakeholders.judges[0]?.bio || "Pioneer in distributed neural inference architectures with 15+ years leading research teams."}</p>
+                </div>
+
+                <div class="faculty-card card-2">
+                  <img src="${stakeholders.judges[1]?.avatarUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop"}" alt="${stakeholders.judges[1]?.name || "Marcus Vance"}" class="faculty-card-img" />
+                  <h3 class="faculty-card-name">${(stakeholders.judges[1]?.name || "Marcus Vance").toUpperCase()}</h3>
+                  <p class="faculty-card-title">${stakeholders.judges[1]?.title || "CHIEF ARCHITECT"}</p>
+                  <p class="faculty-card-company">${stakeholders.judges[1]?.company || "HYPERSCALE CLOUD"}</p>
+                  <p class="faculty-card-bio">${stakeholders.judges[1]?.bio || "Author of high-concurrency event-loop protocols; open-source maintainer."}</p>
+                </div>
+
+                <div class="faculty-card card-3">
+                  <img src="${stakeholders.judges[2]?.avatarUrl || "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop"}" alt="${stakeholders.judges[2]?.name || "Priya Patel"}" class="faculty-card-img" />
+                  <h3 class="faculty-card-name">${(stakeholders.judges[2]?.name || "Priya Patel").toUpperCase()}</h3>
+                  <p class="faculty-card-title">${stakeholders.judges[2]?.title || "GENERAL PARTNER"}</p>
+                  <p class="faculty-card-company">${stakeholders.judges[2]?.company || "FRONTIER VENTURES"}</p>
+                  <p class="faculty-card-bio">${stakeholders.judges[2]?.bio || "Deep tech venture investor focusing on early-stage infrastructure and developer tooling."}</p>
+                </div>
+
+                <div class="faculty-card card-4">
+                  <img src="${stakeholders.mentors[0]?.avatarUrl || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop"}" alt="${stakeholders.mentors[0]?.name || "David Kim"}" class="faculty-card-img" />
+                  <h3 class="faculty-card-name">${(stakeholders.mentors[0]?.name || "David Kim").toUpperCase()}</h3>
+                  <p class="faculty-card-title">${stakeholders.mentors[0]?.title || "STAFF ENGINEER"}</p>
+                  <p class="faculty-card-company">${stakeholders.mentors[0]?.company || "DISTRIBUTED STATE LABS"}</p>
+                  <p class="faculty-card-bio">${stakeholders.mentors[0]?.bio || "Specialist in consensus protocols and high-throughput databases."}</p>
+                </div>
+              </div>
+            </div>
+
+            <script>
+              (function() {
+                var stage = document.getElementById('facultyDeckStage');
+                if (!stage) return;
+                stage.addEventListener('click', function() {
+                  stage.classList.toggle('is-unpacked');
+                });
+              })();
+            </script>
+          `}
+        />
       </Section>
 
       <Divider style={{ borderTop: "1px solid #DADADA" }} />
