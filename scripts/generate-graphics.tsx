@@ -175,7 +175,7 @@ async function generateAllGraphics() {
         />
       ),
       format: "png" as const,
-      images: undefined,
+      images: downloadBgBuffer ? { ["/assets/download.jpg"]: downloadBgBuffer } : undefined,
     },
     {
       name: "mentor-marcus-vance",
@@ -189,14 +189,14 @@ async function generateAllGraphics() {
         />
       ),
       format: "png" as const,
-      images: undefined,
+      images: downloadBgBuffer ? { ["/assets/download.jpg"]: downloadBgBuffer } : undefined,
     },
     {
       name: "sponsor-anthropic",
       title: "Title Sponsor Appreciation Card (PNG 1200x630)",
       element: <SponsorGraphic config={sampleEventConfig} sponsor={titleSponsor} />,
       format: "png" as const,
-      images: undefined,
+      images: downloadBgBuffer ? { ["/assets/download.jpg"]: downloadBgBuffer } : undefined,
     },
     {
       name: "countdown-24h",
@@ -205,12 +205,12 @@ async function generateAllGraphics() {
         <CountdownGraphic
           config={sampleEventConfig}
           daysRemaining={1}
-          headline="FINAL CALL FOR BUILDERS"
-          subheadline="24 Hours Until Hacking Begins"
+          headline="24 HOURS TO GO!"
+          subheadline="READY YOUR REPOS • REPORTING: FRIDAY 05:00 PM UTC"
         />
       ),
       format: "png" as const,
-      images: undefined,
+      images: selectionBgBuffer ? { ["/assets/selection.jpg"]: selectionBgBuffer } : undefined,
     },
   ];
 
