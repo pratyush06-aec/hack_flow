@@ -95,10 +95,32 @@ export async function renderGraphic(
   const defaultFonts = await loadDefaultFonts();
   const format = options?.format || "png";
 
+  const defaultImages: Record<string, Uint8Array> = {};
+  const assetPaths = [
+    { key: "/assets/download.jpg", rel: "public/assets/download.jpg" },
+    { key: "https://hackflow.local/assets/download.jpg", rel: "public/assets/download.jpg" },
+    { key: "/assets/selection.jpg", rel: "public/assets/selection.jpg" },
+    { key: "https://hackflow.local/assets/selection.jpg", rel: "public/assets/selection.jpg" },
+    { key: "/assets/background.jpg", rel: "public/assets/background.jpg" },
+    { key: "https://hackflow.local/assets/background.jpg", rel: "public/assets/background.jpg" },
+  ];
+  for (const item of assetPaths) {
+    try {
+      const buf = await fs.readFile(path.resolve(process.cwd(), item.rel));
+      defaultImages[item.key] = buf;
+    } catch {
+      // ignore
+    }
+  }
+
   const renderOpts: ImageOptions = {
     ...options,
     format,
     fonts: options?.fonts && options.fonts.length > 0 ? options.fonts : defaultFonts,
+    images: {
+      ...defaultImages,
+      ...options?.images,
+    },
   };
 
   const result: ImageResult = await renderImage(element, renderOpts);

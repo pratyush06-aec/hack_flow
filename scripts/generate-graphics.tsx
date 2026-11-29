@@ -61,14 +61,14 @@ async function generateAllGraphics() {
       title: "Selected Team Card (PNG 1200x630)",
       element: <IndividualTeamGraphic config={sampleEventConfig} />,
       format: "png" as const,
-      images: undefined,
+      images: downloadBgBuffer ? { ["/assets/download.jpg"]: downloadBgBuffer } : undefined,
     },
     {
       name: "selected-team-neuralflow",
       title: "Selected Team Card (SVG Vector)",
       element: <IndividualTeamGraphic config={sampleEventConfig} />,
       format: "svg" as const,
-      images: undefined,
+      images: downloadBgBuffer ? { ["/assets/download.jpg"]: downloadBgBuffer } : undefined,
     },
     {
       name: "selected-teams-roster",
