@@ -189,7 +189,6 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.2px;
-      color: #777777;
       padding: 10px 12px 3px 12px;
       display: flex;
       align-items: center;
@@ -197,8 +196,29 @@
     }
     .subcategory-title::before {
       content: "—";
-      color: #555555;
-      font-weight: 400;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+
+    .subcategory-title.subcat-newspaper {
+      color: #6EE7B7; /* Lighter shade in comparison to #34D399 */
+    }
+    .subcategory-title.subcat-newspaper::before {
+      color: #34D399;
+    }
+
+    .subcategory-title.subcat-social {
+      color: #7DD3FC; /* Lighter shade in comparison to #38BDF8 */
+    }
+    .subcategory-title.subcat-social::before {
+      color: #38BDF8;
+    }
+
+    .subcategory-title.subcat-vip {
+      color: #C4B5FD; /* Lighter shade in comparison to #C084FC */
+    }
+    .subcategory-title.subcat-vip::before {
+      color: #C084FC;
     }
 
     .template-btn {
@@ -530,7 +550,7 @@
       </button>
 
       <div class="category-title cat-graphics"><span class="category-pip"></span>Announcement Graphics (PNG/SVG)</div>
-      <div class="subcategory-title">The Hackathon Times (Newsprint)</div>
+      <div class="subcategory-title subcat-newspaper">The Hackathon Times (Newsprint)</div>
       <button class="template-btn" data-section="graphics" data-type="graphic" data-template="newspaper-coming-soon" data-ext="png">
         <span>The Hackathon Times (Coming Soon)</span>
         <span class="badge-pill">1080x1350</span>
@@ -548,7 +568,7 @@
         <span class="badge-pill">1080x1350</span>
       </button>
 
-      <div class="subcategory-title">Team & Social Drops</div>
+      <div class="subcategory-title subcat-social">Team & Social Drops</div>
       <button class="template-btn" data-section="graphics" data-type="graphic" data-template="team-selection" data-ext="png">
         <span>Team Selection (Cinematic)</span>
         <span class="badge-pill">1080x1458</span>
@@ -570,7 +590,7 @@
         <span class="badge-pill">Roster</span>
       </button>
 
-      <div class="subcategory-title">VIP Cards & Countdown</div>
+      <div class="subcategory-title subcat-vip">VIP Cards & Countdown</div>
       <button class="template-btn" data-section="graphics" data-type="graphic" data-template="judge-dr-aris-thorne" data-ext="png">
         <span>Judge Card (Dr. Thorne)</span>
         <span class="badge-pill">Judge</span>
