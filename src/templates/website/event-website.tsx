@@ -918,8 +918,9 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
 
       <Divider style={{ borderTop: "1px solid #DADADA" }} />
 
-      {/* 8. SPONSORS & PARTNERS (REFINED LOGO MATRIX) */}
+      {/* 8. SPONSORS & PARTNERS (REFINED LOGO MATRIX - FULL BLEED INFINITE MARQUEE) */}
       <Section
+        id="sponsors"
         style={{
           padding: [56, 32],
           backgroundColor: "#F4F4F0",
@@ -959,51 +960,154 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           </Text>
         </Row>
 
-        <Grid columns={4} style={{ gap: 16 }}>
-          {sponsors.map((sponsor) => (
-            <Column
-              key={sponsor.id}
-              style={{
-                padding: [24, 16],
-                gap: 10,
-                alignItems: "center",
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #DADADA",
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: 9.5,
-                  fontWeight: 800,
-                  letterSpacing: 2,
-                  textTransform: "uppercase",
-                  color: sponsor.tier === "title" ? "#C53B2C" : "#888888",
-                }}
-              >
-                {sponsor.tier.toUpperCase()} PARTNER
-              </Text>
+        {/* Full-bleed infinite loop marquee: left to right edge-to-edge */}
+        <Html
+          html={`
+            <style>
+              .sponsors-marquee-outer {
+                width: 100vw;
+                position: relative;
+                left: 50%;
+                right: 50%;
+                margin-left: -50vw;
+                margin-right: -50vw;
+                overflow: hidden;
+                padding: 16px 0;
+                box-sizing: border-box;
+                font-family: 'Helvetica Neue', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+                mask-image: linear-gradient(to right, transparent 0%, black 48px, black calc(100% - 48px), transparent 100%);
+                -webkit-mask-image: linear-gradient(to right, transparent 0%, black 48px, black calc(100% - 48px), transparent 100%);
+              }
 
-              <Heading
-                level={3}
-                style={{
-                  fontSize: 16,
-                  fontWeight: 800,
-                  letterSpacing: -0.5,
-                  color: "#111111",
-                  textAlign: "center",
-                }}
-              >
-                {sponsor.name.toUpperCase()}
-              </Heading>
+              .sponsors-marquee-track {
+                display: flex;
+                width: max-content;
+                animation: sponsors-scroll-ltr 32s linear infinite;
+                will-change: transform;
+              }
 
-              {sponsor.deliverables && (
-                <Text style={{ fontSize: 10.5, color: "#666666", textAlign: "center", lineHeight: 1.3 }}>
-                  {sponsor.deliverables.slice(0, 2).join(" • ")}
-                </Text>
-              )}
-            </Column>
-          ))}
-        </Grid>
+              .sponsors-marquee-outer:hover .sponsors-marquee-track {
+                animation-play-state: paused;
+              }
+
+              @keyframes sponsors-scroll-ltr {
+                0% {
+                  transform: translate3d(-50%, 0, 0);
+                }
+                100% {
+                  transform: translate3d(0%, 0, 0);
+                }
+              }
+
+              .sponsors-marquee-group {
+                display: flex;
+                gap: 20px;
+                padding-right: 20px;
+                flex-shrink: 0;
+              }
+
+              .sponsor-marquee-card {
+                width: 290px;
+                min-width: 290px;
+                background-color: #FFFFFF;
+                border: 1px solid #DADADA;
+                padding: 24px 18px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+                text-align: center;
+                transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+                            border-color 0.2s ease,
+                            box-shadow 0.25s ease;
+                cursor: pointer;
+                user-select: none;
+                flex-shrink: 0;
+              }
+
+              .sponsor-marquee-card:hover {
+                transform: translateY(-4px);
+                border-color: #111111;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+              }
+
+              .sponsor-marquee-card:active {
+                transform: scale(0.97);
+              }
+
+              .sponsor-tier-badge {
+                font-size: 9.5px;
+                font-weight: 800;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+              }
+
+              .sponsor-tier-title {
+                color: #C53B2C;
+              }
+
+              .sponsor-tier-platinum,
+              .sponsor-tier-gold,
+              .sponsor-tier-silver {
+                color: #888888;
+              }
+
+              .sponsor-card-name {
+                font-size: 16px;
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                color: #111111;
+                margin: 0;
+                line-height: 1.25;
+              }
+
+              .sponsor-card-deliverables {
+                font-size: 10.5px;
+                color: #666666;
+                line-height: 1.35;
+                margin: 0;
+              }
+
+              @media (prefers-reduced-motion: reduce) {
+                .sponsors-marquee-track {
+                  animation-duration: 90s;
+                }
+              }
+            </style>
+
+            <div class="sponsors-marquee-outer" title="Patrons & Institutional Partners">
+              <div class="sponsors-marquee-track">
+                <!-- Group 1 -->
+                <div class="sponsors-marquee-group">
+                  ${[...sponsors, ...sponsors]
+                    .map(
+                      (s) => `
+                    <div class="sponsor-marquee-card">
+                      <span class="sponsor-tier-badge sponsor-tier-${s.tier}">${s.tier.toUpperCase()} PARTNER</span>
+                      <h3 class="sponsor-card-name">${s.name.toUpperCase()}</h3>
+                      <p class="sponsor-card-deliverables">${s.deliverables ? s.deliverables.slice(0, 2).join(" • ") : ""}</p>
+                    </div>`
+                    )
+                    .join("")}
+                </div>
+                <!-- Group 2 (Identical for seamless infinite loop) -->
+                <div class="sponsors-marquee-group" aria-hidden="true">
+                  ${[...sponsors, ...sponsors]
+                    .map(
+                      (s) => `
+                    <div class="sponsor-marquee-card">
+                      <span class="sponsor-tier-badge sponsor-tier-${s.tier}">${s.tier.toUpperCase()} PARTNER</span>
+                      <h3 class="sponsor-card-name">${s.name.toUpperCase()}</h3>
+                      <p class="sponsor-card-deliverables">${s.deliverables ? s.deliverables.slice(0, 2).join(" • ") : ""}</p>
+                    </div>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          `}
+        />
       </Section>
 
       <Divider style={{ borderTop: "1px solid #DADADA" }} />
