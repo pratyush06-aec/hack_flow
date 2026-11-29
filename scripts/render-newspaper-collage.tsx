@@ -76,3 +76,4 @@ main().catch((err) => {
   console.error("Failed to render newspaper collage graphics:", err);
   process.exit(1);
 });
+
