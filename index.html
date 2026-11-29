@@ -112,14 +112,16 @@
     }
 
     .category-title {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: #666666;
-      padding: 14px 10px 6px 10px;
+      padding: 16px 12px 6px 12px;
       border-top: 1px solid #222222;
-      margin-top: 8px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .category-title:first-child {
@@ -128,14 +130,95 @@
       padding-top: 6px;
     }
 
+    .category-pip {
+      width: 6px;
+      height: 6px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Section Category Color Schemes */
+    .cat-emails {
+      color: #38BDF8;
+      border-top-color: rgba(56, 189, 248, 0.25);
+    }
+    .cat-emails .category-pip {
+      background: #38BDF8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+    }
+
+    .cat-outreach {
+      color: #C084FC;
+      border-top-color: rgba(192, 132, 252, 0.25);
+    }
+    .cat-outreach .category-pip {
+      background: #C084FC;
+      box-shadow: 0 0 8px rgba(192, 132, 252, 0.4);
+    }
+
+    .cat-documents {
+      color: #FBBF24;
+      border-top-color: rgba(251, 191, 36, 0.25);
+    }
+    .cat-documents .category-pip {
+      background: #FBBF24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+    }
+
+    .cat-website {
+      color: #F87171;
+      border-top-color: rgba(248, 113, 113, 0.25);
+    }
+    .cat-website .category-pip {
+      background: #F87171;
+      box-shadow: 0 0 8px rgba(248, 113, 113, 0.4);
+    }
+
+    .cat-graphics {
+      color: #34D399;
+      border-top-color: rgba(52, 211, 153, 0.25);
+    }
+    .cat-graphics .category-pip {
+      background: #34D399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+    }
+
+    /* Sub-category grouping headers */
+    .subcategory-title {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #888888;
+      padding: 10px 12px 3px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subcategory-title::before {
+      content: "—";
+      color: #555555;
+      font-weight: 400;
+    }
+    .subcategory-title.subcat-newspaper {
+      color: #D4C5A9;
+    }
+    .subcategory-title.subcat-social {
+      color: #F472B6;
+    }
+    .subcategory-title.subcat-vip {
+      color: #A78BFA;
+    }
+
     .template-btn {
       width: 100%;
       text-align: left;
-      padding: 9px 12px;
+      padding: 8.5px 12px;
       border-radius: 0;
       background: transparent;
       border: 1px solid transparent;
-      color: #999999;
+      border-left: 3px solid transparent;
+      color: #A1A1AA;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
@@ -155,29 +238,131 @@
       background: #242424;
       color: #FFFFFF;
       font-weight: 700;
-      border-left: 3px solid var(--accent-vermilion);
       border-top: 1px solid #2D2D2D;
       border-right: 1px solid #2D2D2D;
       border-bottom: 1px solid #2D2D2D;
       box-shadow: none;
     }
 
+    /* Section-specific active & hover borders */
+    .template-btn[data-section="emails"].active {
+      border-left: 3px solid #38BDF8;
+    }
+    .template-btn[data-section="emails"]:hover:not(.active) {
+      border-left: 3px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .template-btn[data-section="outreach"].active {
+      border-left: 3px solid #C084FC;
+    }
+    .template-btn[data-section="outreach"]:hover:not(.active) {
+      border-left: 3px solid rgba(192, 132, 252, 0.45);
+    }
+
+    .template-btn[data-section="documents"].active {
+      border-left: 3px solid #FBBF24;
+    }
+    .template-btn[data-section="documents"]:hover:not(.active) {
+      border-left: 3px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .template-btn[data-section="website"].active {
+      border-left: 3px solid #F87171;
+    }
+    .template-btn[data-section="website"]:hover:not(.active) {
+      border-left: 3px solid rgba(248, 113, 113, 0.45);
+    }
+
+    .template-btn[data-section="graphics"].active {
+      border-left: 3px solid #34D399;
+    }
+    .template-btn[data-section="graphics"]:hover:not(.active) {
+      border-left: 3px solid rgba(52, 211, 153, 0.45);
+    }
+
+    /* Sub-section Badges */
     .badge-pill {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       padding: 2px 6px;
       border-radius: 0;
       background: #222222;
       border: 1px solid #333333;
       color: #888888;
+      transition: all 0.15s ease-out;
+      flex-shrink: 0;
+    }
+
+    .badge-emerald {
+      color: #34D399;
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .badge-sky {
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    .badge-indigo {
+      color: #818CF8;
+      background: rgba(129, 140, 248, 0.12);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+    .badge-amber {
+      color: #FBBF24;
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .badge-orange {
+      color: #FB923C;
+      background: rgba(251, 146, 60, 0.12);
+      border-color: rgba(251, 146, 60, 0.3);
+    }
+    .badge-purple {
+      color: #C084FC;
+      background: rgba(192, 132, 252, 0.12);
+      border-color: rgba(192, 132, 252, 0.3);
+    }
+    .badge-teal {
+      color: #2DD4BF;
+      background: rgba(45, 212, 191, 0.12);
+      border-color: rgba(45, 212, 191, 0.3);
+    }
+    .badge-cyan {
+      color: #22D3EE;
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+    .badge-rose {
+      color: #FB7185;
+      background: rgba(251, 113, 133, 0.12);
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+    .badge-vermilion {
+      color: #F87171;
+      background: rgba(248, 113, 113, 0.15);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    .badge-newsprint {
+      color: #E2D9C8;
+      background: rgba(226, 217, 200, 0.12);
+      border-color: rgba(226, 217, 200, 0.28);
+    }
+    .badge-silver {
+      color: #F8FAFC;
+      background: rgba(248, 250, 252, 0.12);
+      border-color: rgba(248, 250, 252, 0.28);
+    }
+    .badge-blue {
+      color: #60A5FA;
+      background: rgba(96, 165, 250, 0.12);
+      border-color: rgba(96, 165, 250, 0.3);
     }
 
     .template-btn.active .badge-pill {
-      background: #111111;
-      border-color: #444444;
-      color: #FFFFFF;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
     }
 
     /* Main Preview Stage */
@@ -357,118 +542,123 @@
     </div>
 
     <div class="template-list">
-      <div class="category-title">Participant Emails</div>
-      <button class="template-btn active" data-template="participant-selection">
+      <div class="category-title cat-emails"><span class="category-pip"></span>Participant Emails</div>
+      <button class="template-btn active" data-section="emails" data-template="participant-selection">
         <span>Team Selection</span>
-        <span class="badge-pill">Selected</span>
+        <span class="badge-pill badge-emerald">Selected</span>
       </button>
-      <button class="template-btn" data-template="registration-confirmation">
+      <button class="template-btn" data-section="emails" data-template="registration-confirmation">
         <span>Registration Receipt</span>
-        <span class="badge-pill">Received</span>
+        <span class="badge-pill badge-sky">Received</span>
       </button>
-      <button class="template-btn" data-template="participant-onboarding">
+      <button class="template-btn" data-section="emails" data-template="participant-onboarding">
         <span>Hacker Onboarding</span>
-        <span class="badge-pill">Logistics</span>
+        <span class="badge-pill badge-indigo">Logistics</span>
       </button>
-      <button class="template-btn" data-template="event-reminder">
+      <button class="template-btn" data-section="emails" data-template="event-reminder">
         <span>24h Reminder</span>
-        <span class="badge-pill">Countdown</span>
+        <span class="badge-pill badge-orange">Countdown</span>
       </button>
 
-      <div class="category-title" style="margin-top: 10px;">Stakeholder Outreach</div>
-      <button class="template-btn" data-template="judge-invitation">
+      <div class="category-title cat-outreach"><span class="category-pip"></span>Stakeholder Outreach</div>
+      <button class="template-btn" data-section="outreach" data-template="judge-invitation">
         <span>Judge Invitation</span>
-        <span class="badge-pill">Judge</span>
+        <span class="badge-pill badge-purple">Judge</span>
       </button>
-      <button class="template-btn" data-template="mentor-invitation">
+      <button class="template-btn" data-section="outreach" data-template="mentor-invitation">
         <span>Mentor Invitation</span>
-        <span class="badge-pill">Mentor</span>
+        <span class="badge-pill badge-teal">Mentor</span>
       </button>
-      <button class="template-btn" data-template="sponsor-outreach">
+      <button class="template-btn" data-section="outreach" data-template="sponsor-outreach">
         <span>Sponsor Proposal</span>
-        <span class="badge-pill">Sponsor</span>
+        <span class="badge-pill badge-amber">Sponsor</span>
       </button>
-      <button class="template-btn" data-template="community-partner">
+      <button class="template-btn" data-section="outreach" data-template="community-partner">
         <span>Community Partner</span>
-        <span class="badge-pill">Partner</span>
+        <span class="badge-pill badge-cyan">Partner</span>
       </button>
-      <button class="template-btn" data-template="thank-you">
+      <button class="template-btn" data-section="outreach" data-template="thank-you">
         <span>Post-Event Thanks</span>
-        <span class="badge-pill">Wrap-up</span>
+        <span class="badge-pill badge-rose">Wrap-up</span>
       </button>
 
-      <div class="category-title" style="margin-top: 10px;">Official Documents (PDF)</div>
-      <button class="template-btn" data-type="document" data-template="sponsorship-brochure">
+      <div class="category-title cat-documents"><span class="category-pip"></span>Official Documents (PDF)</div>
+      <button class="template-btn" data-section="documents" data-type="document" data-template="sponsorship-brochure">
         <span>Sponsorship Brochure</span>
-        <span class="badge-pill">5 Pages</span>
+        <span class="badge-pill badge-amber">5 Pages</span>
       </button>
-      <button class="template-btn" data-type="document" data-template="run-of-show">
+      <button class="template-btn" data-section="documents" data-type="document" data-template="run-of-show">
         <span>Run-of-the-Show</span>
-        <span class="badge-pill">3 Pages</span>
+        <span class="badge-pill badge-vermilion">3 Pages</span>
       </button>
-      <button class="template-btn" data-type="document" data-template="participant-handbook">
+      <button class="template-btn" data-section="documents" data-type="document" data-template="participant-handbook">
         <span>Participant Handbook</span>
-        <span class="badge-pill">4 Pages</span>
+        <span class="badge-pill badge-teal">4 Pages</span>
       </button>
 
-      <div class="category-title" style="margin-top: 10px;">Hackathon Website (Page Root)</div>
-      <button class="template-btn" data-type="website" data-template="editorial-website">
+      <div class="category-title cat-website"><span class="category-pip"></span>Hackathon Website (Page Root)</div>
+      <button class="template-btn" data-section="website" data-type="website" data-template="editorial-website">
         <span>Editorial Website</span>
-        <span class="badge-pill">Swiss / Broadsheet</span>
+        <span class="badge-pill badge-vermilion">Swiss / Broadsheet</span>
       </button>
 
-      <div class="category-title" style="margin-top: 10px;">Announcement Graphics (PNG/SVG)</div>
-      <button class="template-btn" data-type="graphic" data-template="newspaper-coming-soon" data-ext="png">
+      <div class="category-title cat-graphics"><span class="category-pip"></span>Announcement Graphics (PNG/SVG)</div>
+      <div class="subcategory-title subcat-newspaper">The Hackathon Times (Newsprint)</div>
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="newspaper-coming-soon" data-ext="png">
         <span>The Hackathon Times (Coming Soon)</span>
-        <span class="badge-pill">1080x1350</span>
+        <span class="badge-pill badge-newsprint">1080x1350</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="newspaper-coming-soon-tall" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="newspaper-coming-soon-tall" data-ext="png">
         <span>The Hackathon Times (Tall)</span>
-        <span class="badge-pill">1080x1458</span>
+        <span class="badge-pill badge-newsprint">1080x1458</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="newspaper-registration" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="newspaper-registration" data-ext="png">
         <span>The Hackathon Times (Applications)</span>
-        <span class="badge-pill">1080x1350</span>
+        <span class="badge-pill badge-newsprint">1080x1350</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="newspaper-judges" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="newspaper-judges" data-ext="png">
         <span>The Hackathon Times (Jury)</span>
-        <span class="badge-pill">1080x1350</span>
+        <span class="badge-pill badge-newsprint">1080x1350</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="team-selection" data-ext="png">
+
+      <div class="subcategory-title subcat-social">Team & Social Drops</div>
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="team-selection" data-ext="png">
         <span>Team Selection (Cinematic)</span>
-        <span class="badge-pill">1080x1458</span>
+        <span class="badge-pill badge-silver">1080x1458</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="team-selection-instagram" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="team-selection-instagram" data-ext="png">
         <span>Team Selection (Instagram)</span>
-        <span class="badge-pill">1080x1350</span>
+        <span class="badge-pill badge-rose">1080x1350</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="selected-team-neuralflow" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="selected-team-neuralflow" data-ext="png">
         <span>Selected Team (PNG)</span>
-        <span class="badge-pill">1200x630</span>
+        <span class="badge-pill badge-teal">1200x630</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="selected-team-neuralflow" data-ext="svg">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="selected-team-neuralflow" data-ext="svg">
         <span>Selected Team (SVG)</span>
-        <span class="badge-pill">Vector</span>
+        <span class="badge-pill badge-sky">Vector</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="selected-teams-roster" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="selected-teams-roster" data-ext="png">
         <span>Teams Roster (Wave 1)</span>
-        <span class="badge-pill">Roster</span>
+        <span class="badge-pill badge-blue">Roster</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="judge-dr-aris-thorne" data-ext="png">
+
+      <div class="subcategory-title subcat-vip">VIP Cards & Countdown</div>
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="judge-dr-aris-thorne" data-ext="png">
         <span>Judge Card (Dr. Thorne)</span>
-        <span class="badge-pill">Judge</span>
+        <span class="badge-pill badge-purple">Judge</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="mentor-marcus-vance" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="mentor-marcus-vance" data-ext="png">
         <span>Mentor Card (Marcus V.)</span>
-        <span class="badge-pill">Mentor</span>
+        <span class="badge-pill badge-emerald">Mentor</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="sponsor-anthropic" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="sponsor-anthropic" data-ext="png">
         <span>Sponsor Card (Anthropic)</span>
-        <span class="badge-pill">Sponsor</span>
+        <span class="badge-pill badge-amber">Sponsor</span>
       </button>
-      <button class="template-btn" data-type="graphic" data-template="countdown-24h" data-ext="png">
+      <button class="template-btn" data-section="graphics" data-type="graphic" data-template="countdown-24h" data-ext="png">
         <span>24h Countdown Banner</span>
-        <span class="badge-pill">Countdown</span>
+        <span class="badge-pill badge-vermilion">Countdown</span>
       </button>
     </div>
   </aside>
