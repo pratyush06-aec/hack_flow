@@ -376,8 +376,9 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
 
       <Divider style={{ borderTop: "1px solid #111111" }} />
 
-      {/* 5. TRACKS & CHALLENGES (EDITORIAL GRID) - SPREAD ACROSS FULL WIDTH */}
+      {/* 5. TRACKS & CHALLENGES (EDITORIAL GRID WITH HOVER-TO-REVEAL SPECS) */}
       <Section
+        id="tracks"
         style={{
           padding: [56, 32],
           backgroundColor: "#FFFFFF",
@@ -417,47 +418,178 @@ export default function EventWebsite({ config = sampleEventConfig }: EventWebsit
           </Text>
         </Row>
 
-        <Grid columns={2} style={{ gap: 24 }}>
-          {tracks.map((track, idx) => (
-            <Column
-              key={track.id}
-              style={{
-                padding: 24,
-                gap: 12,
-                border: "1px solid #DADADA",
-                borderRadius: 0,
-                backgroundColor: "#FFFFFF",
-              }}
-            >
-              <Row style={{ justifyContent: "space-between", alignItems: "center" }}>
-                <Text style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: 2, color: "#C53B2C" }}>
-                  TRACK 0{idx + 1}
-                </Text>
-                {track.bounty && (
-                  <Text style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1, color: "#111111", textTransform: "uppercase" }}>
-                    {track.bounty}
-                  </Text>
-                )}
-              </Row>
+        {/* Hover-reveal Track Cards: Primary names visible, details appear only when hovered */}
+        <Html
+          html={`
+            <style>
+              .tracks-interactive-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+                width: 100%;
+                font-family: 'Helvetica Neue', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+              }
 
-              <Heading
-                level={3}
-                style={{
-                  fontSize: 20,
-                  fontWeight: 700,
-                  letterSpacing: -0.5,
-                  color: "#111111",
-                }}
-              >
-                {track.title.toUpperCase()}
-              </Heading>
+              .track-interactive-card {
+                background-color: #FFFFFF;
+                border: 1px solid #DADADA;
+                padding: 24px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                position: relative;
+                cursor: pointer;
+                transition: border-color 0.25s ease,
+                            box-shadow 0.25s ease,
+                            transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+                user-select: none;
+              }
 
-              <Text style={{ fontSize: 13, color: "#555555", lineHeight: 1.5 }}>
-                {track.description}
-              </Text>
-            </Column>
-          ))}
-        </Grid>
+              .track-interactive-card:hover,
+              .track-interactive-card.is-active {
+                border-color: #111111;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+                transform: translateY(-3px);
+              }
+
+              .track-interactive-card:active {
+                transform: scale(0.985);
+              }
+
+              .track-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              }
+
+              .track-card-index {
+                font-size: 10.5px;
+                font-weight: 800;
+                letter-spacing: 2px;
+                color: #C53B2C;
+                text-transform: uppercase;
+              }
+
+              .track-card-bounty {
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                color: #111111;
+                text-transform: uppercase;
+              }
+
+              .track-card-title {
+                font-size: 20px;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+                color: #111111;
+                margin: 0;
+                line-height: 1.25;
+                text-transform: uppercase;
+              }
+
+              .track-expand-hint {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                color: #888888;
+                transition: color 0.2s ease;
+                margin-top: 2px;
+              }
+
+              .track-interactive-card:hover .track-expand-hint,
+              .track-interactive-card.is-active .track-expand-hint {
+                color: #C53B2C;
+              }
+
+              .hint-arrow {
+                display: inline-block;
+                transition: transform 0.25s ease;
+              }
+
+              .track-interactive-card:hover .hint-arrow,
+              .track-interactive-card.is-active .hint-arrow {
+                transform: rotate(90deg);
+              }
+
+              /* Details are hidden by default and expand strictly on card hover */
+              .track-card-details {
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                transform: translateY(8px);
+                transition: max-height 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+                            opacity 0.25s ease,
+                            transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+                            margin-top 0.25s ease,
+                            padding-top 0.25s ease;
+                margin-top: 0;
+                padding-top: 0;
+                border-top: 1px dashed transparent;
+              }
+
+              .track-interactive-card:hover .track-card-details,
+              .track-interactive-card.is-active .track-card-details {
+                max-height: 140px;
+                opacity: 1;
+                transform: translateY(0);
+                margin-top: 6px;
+                padding-top: 10px;
+                border-top: 1px dashed #DADADA;
+              }
+
+              .track-card-description {
+                font-size: 13px;
+                color: #555555;
+                line-height: 1.55;
+                margin: 0;
+              }
+
+              @media (max-width: 768px) {
+                .tracks-interactive-grid {
+                  grid-template-columns: 1fr;
+                  gap: 16px;
+                }
+              }
+            </style>
+
+            <div class="tracks-interactive-grid">
+              ${tracks.map((track, idx) => `
+                <div class="track-interactive-card" data-track-id="${track.id}" title="Hover to view challenge scope">
+                  <div class="track-card-header">
+                    <span class="track-card-index">TRACK 0${idx + 1}</span>
+                    ${track.bounty ? `<span class="track-card-bounty">${track.bounty}</span>` : ""}
+                  </div>
+                  <h3 class="track-card-title">${track.title.toUpperCase()}</h3>
+                  <div class="track-expand-hint">
+                    <span class="hint-arrow">▶</span>
+                    <span>HOVER TO REVEAL SPECIFICATIONS</span>
+                  </div>
+                  <div class="track-card-details">
+                    <p class="track-card-description">${track.description}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <script>
+              (function() {
+                var cards = document.querySelectorAll('.track-interactive-card');
+                cards.forEach(function(card) {
+                  card.addEventListener('click', function(e) {
+                    cards.forEach(function(c) { if (c !== card) c.classList.remove('is-active'); });
+                    card.classList.toggle('is-active');
+                  });
+                });
+              })();
+            </script>
+          `}
+        />
       </Section>
 
       <Divider style={{ borderTop: "1px solid #DADADA" }} />
